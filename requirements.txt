@@ -1,4 +1,4 @@
-# Python 3.11. Versions resolved by pip dry-run (win_amd64), NOT yet installed or tested.
+# Python 3.11. Installed and checked on Windows; Linux (CI) checked by pip dry-run only.
 # Non-listed libraries are pending confirmation: see docs/DECISIONS.md (D05).
 
 # Core

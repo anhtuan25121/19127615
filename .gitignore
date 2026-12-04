@@ -1,9 +1,8 @@
 # Claude Code local settings
 .claude/settings.local.json
 
-# Raw and processed datasets
-data/raw/
-data/processed/
+# Datasets (raw and processed are never committed)
+data/
 
 # Generated Jupyter Book files
 _build/
