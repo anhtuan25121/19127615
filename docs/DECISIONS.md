@@ -38,3 +38,6 @@
 | D34 | A5: dự báo t+1 từ cuối ngày t; rolling trailing gồm ngày t; đặc trưng lịch mô tả ngày t; target giữ riêng | Căn thời gian nhất quán, không dùng dữ liệu tương lai | Đã áp dụng (T14); lịch của ngày t+1 có thể thử ở T16 |
 | D35 | A5: cửa sổ 7, 30, 90; 5 thống kê; không điền warm-up; skew không xác định giữ NaN | Ba thang thời gian (tuần, tháng, mùa) | Đã áp dụng (T14) |
 | D36 | Ngày lễ: `holidays` `IN`/`DL`, loại `public`, ngôn ngữ cố định `en_IN` | Thư viện hỗ trợ `DL` nhưng kết quả trùng lịch quốc gia; không có bằng chứng lễ ảnh hưởng nhiệt độ | Đã áp dụng (T14) |
+| D37 | A6: ngưỡng chính \|z\| > 3, modified z > 3.5, contamination 0.01; độ nhạy 2.5/3/3.5, 3/3.5/4, 0.005/0.01/0.02 | Quy ước phổ biến; không có nhãn để tối ưu, không chỉnh để các phương pháp khớp nhau | Đã áp dụng (T15) |
+| D38 | Isolation Forest: cửa sổ trailing 7 ngày `T2M` gốc, gán ngày kết thúc, 100 cây, seed 42 | Đơn giản, đúng đề; hạn chế: không biết ngữ cảnh mùa vụ, nhạy với seed | Đã áp dụng (T15) |
+| D39 | Đề xuất STL residual + MAD cho sàng lọc hồi cứu; giữ nguyên mọi quan sát; cờ không làm feature dự báo | Chọn theo thiết kế (bỏ trend, mùa vụ; robust), không phải theo độ chính xác; fit toàn chuỗi gây leakage | Áp dụng |

@@ -1,7 +1,7 @@
 # Progress
 
 ## Trạng thái hiện tại
-T00-T04, T10-T14 hoàn thành (T01 về kỹ thuật). Đã có chương A1 (EDA), A2 (imputation), A3 (stationarity), A4 (decomposition) và A5 (features).
+T00-T04, T10-T15 hoàn thành (T01 về kỹ thuật). Đã có chương A1 (EDA), A2 (imputation), A3 (stationarity), A4 (decomposition), A5 (features) và A6 (anomaly).
 
 ## Nhật ký
 ### T00 - 2026-12-04
@@ -107,6 +107,16 @@ T00-T04, T10-T14 hoàn thành (T01 về kỹ thuật). Đã có chương A1 (EDA
 - File sinh ra: `data/processed/timeseries/features_t2m.parquet` (không commit), tạo lại bằng `python -m src.timeseries.features`.
 - Kiểm tra: pytest 73 passed; notebook chạy trong kernel mới; `jupyter-book build book -W --keep-going` thành công (A1-A5); file raw không đổi.
 
+### T15 - 2026-12-05 (yêu cầu A6; phát hiện dị thường)
+- File: `src/timeseries/anomaly.py`, `tests/test_anomaly.py`, `book/timeseries/a6_anomaly.ipynb`, thêm vào `book/_toc.yml`.
+- Z-score trên deseasonalized (`y - S` của STL, std ddof = 1, |z| > 3): 61/4018 ngày (1.52%), ngưỡng 19.262 và 31.420 °C.
+- Isolation Forest trên cửa sổ trailing 7 ngày `T2M` gốc, gán ngày kết thúc (`n_estimators=100`, `contamination=0.01`, `random_state=42`): 41/4012 (1.02%), ngưỡng score 0.6096.
+- STL residual với median/MAD, |M| > 3.5: 85/4018 (2.12%), MAD 1.0306 °C, ngưỡng residual -5.326 và 5.370 °C.
+- Trên 4012 ngày chung: Jaccard Z-STL 0.698, Z-IF 0.109, IF-STL 0.096; 10 ngày cả ba cùng gắn cờ, 51 ngày hai phương pháp, 55 ngày một phương pháp.
+- Isolation Forest chỉ gắn cờ ngày có `T2M` ngoài 15-35 °C; tập cờ nhạy với seed (Jaccard 0.61-0.71 so với seed 42).
+- Không có nhãn thật: không báo cáo precision/recall. Không xóa hay thay quan sát. Kết quả hồi cứu, không dùng làm feature ở T16.
+- Kiểm tra: pytest 86 passed; notebook chạy trong kernel mới; `jupyter-book build book -W --keep-going` thành công (A1-A6); file raw không đổi.
+
 ## Câu hỏi bên ngoài còn mở
 1. Giảng viên có chấp nhận thư viện ngoài danh sách đề bài không (D05)?
 
@@ -115,4 +125,4 @@ T00-T04, T10-T14 hoàn thành (T01 về kỹ thuật). Đã có chương A1 (EDA
 - T20/T21: pHash, group split; `Target_Spot` và `Tomato_mosaic_virus` không có nhóm lá thật.
 
 ## Task tiếp theo
-T15 Anomaly (A6).
+T16 RF forecasting (A7).
