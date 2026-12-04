@@ -45,3 +45,7 @@
 | D41 | p chọn trong ứng viên = độ dài chuỗi lag liên tiếp từ lag 1 có \|PACF\| đạt 0.5, 0.1, 1.96/sqrt(n); chọn bằng val RMSE (p = 6) | Vừa ý nghĩa thống kê vừa độ lớn; không lấy lag xa lẻ loi | Đã áp dụng (T16) |
 | D42 | Đặc trưng phân rã cho dự báo (M5): 3 harmonic fit trên train, trend trailing 30 ngày, residual; không dùng STL toàn chuỗi (chốt D08) | Đề bài A7 yêu cầu chuỗi đã phân rã; STL ở A4 dùng dữ liệu tương lai | Đã áp dụng (T16); M5 là bổ sung ngoài M0-M4 |
 | D43 | Ablation dùng chung `max_features=1/3`; tinh chỉnh 8 cấu hình trên nhóm tốt nhất; chốt M2 với `max_features=1.0` theo val RMSE | Giao thức định trước; kết quả test kém persistence được giữ nguyên | Đã áp dụng (T16) |
+| D44 | A8: mỗi biến lấy dạng đầu tiên (level, khử mùa vụ, khử mùa vụ + diff 1) đạt ADF/PP bác bỏ, KPSS không bác bỏ, month R² < 5%; mưa dùng log1p | Ba test không phát hiện mùa vụ cố định (A3); quy tắc chốt trước khi chạy Granger | Đã áp dụng (T17) |
+| D45 | A8: lag chính = BIC của VAR 7 biến (4), tối đa 14; lag khác chỉ là độ nhạy | Không chọn lag theo số kết quả có ý nghĩa | Đã áp dụng (T17) |
+| D46 | A8: BH-FDR trên 42 test (Holm để đối chiếu); đồ thị theo p đã hiệu chỉnh; ma trận hàng = source | Kiểm soát false positive khi test nhiều | Đã áp dụng (T17) |
+| D47 | A8: conditional VAR loại `T2M_MAX`, `T2M_MIN`; vẽ đồ thị bằng matplotlib, không thêm `networkx` vào requirements | Chồng lấn với `T2M`; không cần dependency mới | Đã áp dụng (T17) |

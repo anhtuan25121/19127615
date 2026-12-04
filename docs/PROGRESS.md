@@ -1,7 +1,7 @@
 # Progress
 
 ## Trạng thái hiện tại
-T00-T04, T10-T16 hoàn thành (T01 về kỹ thuật). Đã có chương A1 (EDA), A2 (imputation), A3 (stationarity), A4 (decomposition), A5 (features), A6 (anomaly) và A7 (forecasting).
+T00-T04, T10-T17 hoàn thành (T01 về kỹ thuật). Đã có chương A1 (EDA), A2 (imputation), A3 (stationarity), A4 (decomposition), A5 (features), A6 (anomaly), A7 (forecasting) và A8 (Granger).
 
 ## Nhật ký
 ### T00 - 2026-12-04
@@ -127,6 +127,29 @@ T00-T04, T10-T16 hoàn thành (T01 về kỹ thuật). Đã có chương A1 (EDA
 - Kết luận: Random Forest không vượt persistence trên test; lựa chọn không được đổi sau khi xem test. Test đã được dùng, thử nghiệm sau này cần dữ liệu đánh giá mới hoặc phải ghi là hậu kiểm.
 - Kiểm tra: pytest 98 passed; notebook chạy trong kernel mới; `jupyter-book build book -W --keep-going` thành công (A1-A7); file raw không đổi.
 
+### T17 - 2026-12-05 (yêu cầu A8; Granger causality)
+- File: `src/timeseries/granger.py`, `tests/test_granger.py`, `book/timeseries/a8_granger.ipynb`, thêm vào `book/_toc.yml`.
+- Biến đổi theo từng biến (quy tắc chốt trước khi test): `T2M`, `T2M_MAX`, `RH2M` khử mùa vụ (3 harmonic) rồi diff 1; `T2M_MIN`, `PS`, `WS2M` khử mùa vụ; `PRECTOTCORR` log1p rồi khử mùa vụ. Không loại biến nào. Còn 4017 ngày liên tục.
+- Lag chính 4 theo BIC của VAR 7 biến (AIC 11, HQIC 7). VAR ổn định; Portmanteau vẫn bác bỏ.
+- Pairwise F test: 42/42 hợp lệ; 40 có ý nghĩa trước và sau BH, 37 sau Holm. Không có ý nghĩa sau BH: `RH2M` đến mưa, mưa đến `WS2M`. Ma trận: hàng là source, cột là target.
+- Cả sáu biến Granger-cause `T2M` và ngược lại. Effect vào `T2M` lớn nhất: `T2M_MIN` (khoảng 11%); phần lớn effect chỉ vài phần trăm và phụ thuộc dạng biến đổi.
+- Độ nhạy (thăm dò): lag 3/7/11/14 cho 37-40 cạnh; HC3 còn 38 cạnh.
+- Conditional VAR (`T2M`, `RH2M`, `PS`, `WS2M`, mưa; BIC lag 3): cả bốn biến vẫn thêm thông tin cho `T2M` sau BH.
+- Giới hạn: không phải nhân quả thực; variance theo mùa; mô hình tuyến tính; phân tích hồi cứu. Không đổi kết quả T16.
+- Kiểm tra: pytest 107 passed; notebook chạy trong kernel mới; `jupyter-book build book -W --keep-going` thành công (A1-A8); file raw không đổi.
+
+### Tóm tắt Part A (A1-A8)
+| Yêu cầu | Chương | Kết quả chính |
+|---|---|---|
+| A1 EDA | `a1_eda` | 4018 ngày, không thiếu; mùa vụ năm mạnh |
+| A2 Imputation | `a2_imputation` | Che 5%, so 5 phương pháp; Linear là lựa chọn đơn giản và ổn định |
+| A3 Stationarity | `a3_stationarity` | ADF/KPSS/PP không phát hiện mùa vụ cố định; đề xuất diff 1 |
+| A4 Decomposition | `a4_decomposition` | Residual variance ratio 0.063-0.064; chọn STL để mô tả |
+| A5 Features | `a5_features` | 20 đặc trưng, kiểm tra leakage đạt |
+| A6 Anomaly | `a6_anomaly` | Z-score 61, Isolation Forest 41, STL residual 85 ngày; không có nhãn thật |
+| A7 Forecasting | `a7_forecasting` | Random Forest không vượt persistence trên test (RMSE 1.123 so với 1.098 °C) |
+| A8 Granger | `a8_granger` | 40/42 quan hệ có ý nghĩa sau BH, effect phần lớn nhỏ |
+
 ## Câu hỏi bên ngoài còn mở
 1. Giảng viên có chấp nhận thư viện ngoài danh sách đề bài không (D05)?
 
@@ -135,4 +158,4 @@ T00-T04, T10-T16 hoàn thành (T01 về kỹ thuật). Đã có chương A1 (EDA
 - T20/T21: pHash, group split; `Target_Spot` và `Tomato_mosaic_virus` không có nhóm lá thật.
 
 ## Task tiếp theo
-T17 Granger causality (A8).
+T20 EDA (B1).

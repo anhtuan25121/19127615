@@ -17,7 +17,7 @@ Trạng thái: [x] xong, [ ] chưa làm. Làm theo thứ tự, mỗi lần một
 - [x] **T14 Features (A5)** - cyclical encoding, holidays, 5 rolling statistics nhiều cửa sổ; test không dùng dữ liệu tương lai.
 - [x] **T15 Anomaly (A6)** - 3 phương pháp; ngưỡng ghi rõ; plot đánh dấu; so sánh và thảo luận nguyên nhân.
 - [x] **T16 Forecasting (A7)** - p chọn từ PACF trên train; chronological split; Random Forest t+1; MAE, RMSE test; có baseline persistence; kiểm tra leakage.
-- [ ] **T17 Granger (A8, nâng cao)** - kiểm tra stationarity trước; ma trận p-value; directed graph; nêu rõ không phải nhân quả thực.
+- [x] **T17 Granger (A8, nâng cao)** - kiểm tra stationarity trước; ma trận p-value; directed graph; nêu rõ không phải nhân quả thực.
 
 ## Part B - Image
 - [ ] **T20 EDA (B1)** - thống kê lớp và tỷ lệ imbalance; histogram/KDE theo kênh; pHash với ngưỡng, tỷ lệ trùng, cách xử lý; boxplot theo lớp.
