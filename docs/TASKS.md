@@ -14,7 +14,7 @@ Trạng thái: [x] xong, [ ] chưa làm. Làm theo thứ tự, mỗi lần một
 - [x] **T11 Imputation (A2)** - mask MCAR 5% với seed 42; 5 phương pháp; bảng MAE, RMSE, Ljung-Box p-value.
 - [x] **T12 Stationarity (A3)** - bảng ADF/KPSS/PP cho chuỗi gốc và sau từng biến đổi; kết luận khi các test mâu thuẫn.
 - [x] **T13 Decomposition (A4)** - additive, multiplicative, STL; residual variance ratio; lưu chuỗi deseasonalized/detrended.
-- [ ] **T14 Features (A5)** - cyclical encoding, holidays, 5 rolling statistics nhiều cửa sổ; test không dùng dữ liệu tương lai.
+- [x] **T14 Features (A5)** - cyclical encoding, holidays, 5 rolling statistics nhiều cửa sổ; test không dùng dữ liệu tương lai.
 - [ ] **T15 Anomaly (A6)** - 3 phương pháp; ngưỡng ghi rõ; plot đánh dấu; so sánh và thảo luận nguyên nhân.
 - [ ] **T16 Forecasting (A7)** - p chọn từ PACF trên train; chronological split; Random Forest t+1; MAE, RMSE test; có baseline persistence; kiểm tra leakage.
 - [ ] **T17 Granger (A8, nâng cao)** - kiểm tra stationarity trước; ma trận p-value; directed graph; nêu rõ không phải nhân quả thực.

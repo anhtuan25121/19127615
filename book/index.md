@@ -7,4 +7,4 @@ Sinh viên: Nguyễn Anh Tuấn - MSSV: 19127615
 - **Part A - Time Series Preprocessing:** EDA, imputation, stationarity, decomposition, feature engineering, anomaly detection, forecasting, Granger causality.
 - **Part B - Image Data Preprocessing:** EDA, resize, color spaces, normalization, augmentation, PCA, edge detection.
 
-Hiện đã có chương A1 (EDA), A2 (imputation), A3 (stationarity) và A4 (decomposition) của chuỗi thời gian.
+Hiện đã có chương A1 (EDA), A2 (imputation), A3 (stationarity), A4 (decomposition) và A5 (features) của chuỗi thời gian.

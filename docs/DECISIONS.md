@@ -35,3 +35,6 @@
 | D31 | A4: chu kỳ 365, giữ ngày 29/2; classical không extrapolate trend; STL `seasonal=13`, `trend=619`, `low_pass=367`, `robust=True` | Chọn theo quy tắc, không dò để residual nhỏ nhất; độ nhạy báo cáo trong notebook | Đã áp dụng (T13) |
 | D32 | So sánh phân rã bằng sai số tái dựng theo °C trên cùng timestamp (multiplicative: y - T*S) | Residual multiplicative là tỷ số, không so trực tiếp với °C | Đã áp dụng (T13) |
 | D33 | STL là phân rã chính để mô tả và làm nền cho A6; additive làm baseline; không khuyến nghị multiplicative | STL có residual ở mọi ngày, mùa vụ đổi chậm, robust; variance ratio gần như ngang nhau; gốc 0 của °C là quy ước | Đề xuất, dùng ở T15; không dùng làm feature dự báo (D08) |
+| D34 | A5: dự báo t+1 từ cuối ngày t; rolling trailing gồm ngày t; đặc trưng lịch mô tả ngày t; target giữ riêng | Căn thời gian nhất quán, không dùng dữ liệu tương lai | Đã áp dụng (T14); lịch của ngày t+1 có thể thử ở T16 |
+| D35 | A5: cửa sổ 7, 30, 90; 5 thống kê; không điền warm-up; skew không xác định giữ NaN | Ba thang thời gian (tuần, tháng, mùa) | Đã áp dụng (T14) |
+| D36 | Ngày lễ: `holidays` `IN`/`DL`, loại `public`, ngôn ngữ cố định `en_IN` | Thư viện hỗ trợ `DL` nhưng kết quả trùng lịch quốc gia; không có bằng chứng lễ ảnh hưởng nhiệt độ | Đã áp dụng (T14) |

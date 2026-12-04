@@ -1,7 +1,7 @@
 # Progress
 
 ## Trạng thái hiện tại
-T00-T04, T10-T13 hoàn thành (T01 về kỹ thuật). Đã có chương A1 (EDA), A2 (imputation), A3 (stationarity) và A4 (decomposition).
+T00-T04, T10-T14 hoàn thành (T01 về kỹ thuật). Đã có chương A1 (EDA), A2 (imputation), A3 (stationarity), A4 (decomposition) và A5 (features).
 
 ## Nhật ký
 ### T00 - 2026-12-04
@@ -97,6 +97,16 @@ T00-T04, T10-T13 hoàn thành (T01 về kỹ thuật). Đã có chương A1 (EDA
 - Sửa chữ ở A3: đơn vị sai phân là đơn vị gốc, CI của Box-Cox là danh nghĩa, diff 1 cho Granger cần xét từng biến ở T17. Số liệu T12 không đổi.
 - Kiểm tra: pytest 54 passed; notebook chạy trong kernel mới; `jupyter-book build book -W --keep-going` thành công (A1-A4); file raw không đổi.
 
+### T14 - 2026-12-05 (yêu cầu A5; trích xuất đặc trưng)
+- File: `src/timeseries/features.py`, `tests/test_features.py`, `book/timeseries/a5_features.ipynb`, thêm vào `book/_toc.yml`.
+- Bài toán: cuối ngày t dự báo `T2M` ngày t+1. Đặc trưng ở hàng t chỉ dùng dữ liệu đến t; target `T2M.shift(-1)` giữ riêng.
+- 20 đặc trưng: `day_of_week_sin/cos` (thứ Hai = 0, P = 7), `month_sin/cos` (tháng 1 = 0, P = 12), `is_holiday`, `T2M_{mean,std,min,max,skew}_{7,30,90}` (trailing, `min_periods` = cửa sổ, std ddof = 1, skew Fisher-Pearson hiệu chỉnh).
+- Ngày lễ: `holidays` 0.110, `IN`/`DL`, loại `public`; 197 ngày trong 2015-2025. Lịch DL trùng lịch quốc gia ở giai đoạn này.
+- Kích thước 4018 x 20; đủ giá trị từ 2015-03-31 (3929 hàng), còn 3928 hàng có target.
+- Chống leakage: đổi dữ liệu sau 2020-06-30 không làm đổi ô nào đến ngày đó; prefix consistency trùng chính xác; centered window đối chứng bị phát hiện.
+- File sinh ra: `data/processed/timeseries/features_t2m.parquet` (không commit), tạo lại bằng `python -m src.timeseries.features`.
+- Kiểm tra: pytest 73 passed; notebook chạy trong kernel mới; `jupyter-book build book -W --keep-going` thành công (A1-A5); file raw không đổi.
+
 ## Câu hỏi bên ngoài còn mở
 1. Giảng viên có chấp nhận thư viện ngoài danh sách đề bài không (D05)?
 
@@ -105,4 +115,4 @@ T00-T04, T10-T13 hoàn thành (T01 về kỹ thuật). Đã có chương A1 (EDA
 - T20/T21: pHash, group split; `Target_Spot` và `Tomato_mosaic_virus` không có nhóm lá thật.
 
 ## Task tiếp theo
-T14 Features (A5).
+T15 Anomaly (A6).
