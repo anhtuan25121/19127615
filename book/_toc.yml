@@ -2,3 +2,4 @@ format: jb-book
 root: index
 chapters:
   - file: timeseries/a1_eda
+  - file: timeseries/a2_imputation

@@ -11,7 +11,7 @@ Trạng thái: [x] xong, [ ] chưa làm. Làm theo thứ tự, mỗi lần một
 
 ## Part A — Time Series
 - [x] **T10 EDA (A1)** — time plot; ACF/PACF với max lag tính và in ra; rolling mean/std 7/30/90.
-- [ ] **T11 Imputation (A2)** — mask MCAR 5% với seed 42; 5 phương pháp; bảng MAE, RMSE, Ljung-Box p-value.
+- [x] **T11 Imputation (A2)** — mask MCAR 5% với seed 42; 5 phương pháp; bảng MAE, RMSE, Ljung-Box p-value.
 - [ ] **T12 Stationarity (A3)** — bảng ADF/KPSS/PP cho chuỗi gốc và sau từng biến đổi; kết luận khi các test mâu thuẫn.
 - [ ] **T13 Decomposition (A4)** — additive, multiplicative, STL; residual variance ratio; lưu chuỗi deseasonalized/detrended.
 - [ ] **T14 Features (A5)** — cyclical encoding, holidays, 5 rolling statistics nhiều cửa sổ; test không dùng dữ liệu tương lai.

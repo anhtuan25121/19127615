@@ -1,7 +1,7 @@
 # Progress
 
 ## Trạng thái hiện tại
-T00–T04 và T10 hoàn thành (T01 về kỹ thuật). Hai dataset đã tải và kiểm tra; đã có EDA A1, chưa có preprocessing.
+T00–T04, T10, T11 hoàn thành (T01 về kỹ thuật). Đã có chương A1 (EDA) và A2 (imputation).
 
 ## Nhật ký
 ### T00 — 2026-12-04
@@ -63,6 +63,23 @@ T00–T04 và T10 hoàn thành (T01 về kỹ thuật). Hai dataset đã tải v
 - `pytest`: 21 passed. Notebook chạy trên kernel mới; book build `-W` exit 0; 9 hình; SHA-256 file gốc không đổi.
 - Chưa commit/push; chương này chưa chạy trên CI.
 
+### T11 — 2026-12-04 (yêu cầu A2; TECH3, TECH4)
+- Tạo `src/timeseries/imputation.py`, `tests/test_imputation.py`, `book/timeseries/a2_imputation.ipynb`; thêm vào `_toc.yml`.
+- MCAR: 201/4018 điểm (5.0025%), seed 42; 189 gap một ngày, 6 gap hai ngày; mọi phương pháp chấm đủ 201 điểm, còn thiếu 0.
+
+| Phương pháp | MAE | RMSE | Q (h=10) | p |
+|---|---:|---:|---:|---:|
+| Linear | 0.6039 | 0.8105 | 2.46 | 0.991 |
+| Cubic spline | 0.6019 | 0.8439 | 6.01 | 0.815 |
+| Polynomial 3 | 0.6151 | 0.8652 | 5.39 | 0.864 |
+| Polynomial 2 | 0.6915 | 0.9286 | 7.95 | 0.634 |
+| Forward fill | 0.9338 | 1.2386 | 10.61 | 0.388 |
+
+- Ljung-Box: không bác bỏ H0 ở cả 15 kiểm định (h = 5, 10, 20); không phải bằng chứng độc lập.
+- Sensitivity 30 seed: RMSE trung bình Linear 0.823, Cubic spline 0.834, Poly3 0.853, Poly2 0.898, FFill 1.232; Linear đứng đầu 16/30 lần.
+- `pytest`: 29 passed; book build `-W` exit 0; SHA-256 dữ liệu gốc không đổi; dùng cache.
+- Chưa commit/push; chương A2 chưa chạy trên CI.
+
 ## Câu hỏi bên ngoài còn mở
 1. Giảng viên có chấp nhận thư viện ngoài danh sách đề bài không (D05)?
 
@@ -71,4 +88,4 @@ T00–T04 và T10 hoàn thành (T01 về kỹ thuật). Hai dataset đã tải v
 - T20/T21: pHash, group split; `Target_Spot` và `Tomato_mosaic_virus` không có nhóm lá thật.
 
 ## Task tiếp theo
-T11 Imputation (A2).
+T12 Stationarity (A3).

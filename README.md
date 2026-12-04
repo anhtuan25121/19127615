@@ -8,7 +8,7 @@
 - Part A: Time Series Preprocessing
 - Part B: Image Data Preprocessing
 
-Đã có phần tải và kiểm tra dữ liệu, và chương [A1 — EDA chuỗi thời gian](book/timeseries/a1_eda.ipynb). Các chương còn lại chưa làm.
+Đã có phần tải và kiểm tra dữ liệu, chương [A1 — EDA](book/timeseries/a1_eda.ipynb) và [A2 — Imputation](book/timeseries/a2_imputation.ipynb). Các chương còn lại chưa làm.
 
 ## Dataset
 Chi tiết, hướng dẫn tải lại và hạn chế: [docs/DATASETS.md](docs/DATASETS.md). Dữ liệu được tải bằng lệnh ở mục "Chuẩn bị dữ liệu".
