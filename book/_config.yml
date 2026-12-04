@@ -1,0 +1,12 @@
+title: "Data Preprocessing: Time Series and Image"
+author: "Nguyễn Anh Tuấn - 19127615"
+only_build_toc_files: true
+
+execute:
+  execute_notebooks: auto
+  allow_errors: false
+  timeout: 600
+
+html:
+  use_issues_button: false
+  use_repository_button: false

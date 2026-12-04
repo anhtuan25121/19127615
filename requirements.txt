@@ -1,0 +1,27 @@
+# Python 3.11. Versions resolved by pip dry-run (win_amd64), NOT yet installed or tested.
+# Non-listed libraries are pending confirmation: see docs/DECISIONS.md (D05).
+
+# Core
+numpy==2.4.6
+pandas==3.1.2
+scipy==1.17.1
+matplotlib==3.11.2
+seaborn==0.13.2
+scikit-learn==1.9.1
+
+# Part A: time series
+statsmodels==0.15.0
+arch==9.0.0
+holidays==0.110
+
+# Part B: image
+pillow==13.0.0
+scikit-image==0.26.0
+ImageHash==4.3.2
+
+# Book and testing
+jupyter-book==1.0.4.post1
+ipykernel==7.4.0
+pytest==9.2.0
+
+# Data download library: add after dataset verification (T02)

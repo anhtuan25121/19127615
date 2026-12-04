@@ -1,0 +1,26 @@
+# Claude Code local settings
+.claude/settings.local.json
+
+# Raw and processed datasets
+data/raw/
+data/processed/
+
+# Generated Jupyter Book files
+_build/
+.ipynb_checkpoints/
+
+# Python virtual environments and caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+
+# Credentials and secrets
+.env
+.env.*
+!.env.example
+kaggle.json
+credentials*.json
+*.pem
+*.key
