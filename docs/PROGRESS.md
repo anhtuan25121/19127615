@@ -1,7 +1,7 @@
 # Progress
 
 ## Trạng thái hiện tại
-T00-T04, T10-T12 hoàn thành (T01 về kỹ thuật). Đã có chương A1 (EDA), A2 (imputation) và A3 (stationarity).
+T00-T04, T10-T13 hoàn thành (T01 về kỹ thuật). Đã có chương A1 (EDA), A2 (imputation), A3 (stationarity) và A4 (decomposition).
 
 ## Nhật ký
 ### T00 - 2026-12-04
@@ -88,6 +88,15 @@ T00-T04, T10-T12 hoàn thành (T01 về kỹ thuật). Đã có chương A1 (EDA
 - Đề xuất: diff 1 khi phân tích thống kê cần chuỗi gần dừng; không dùng log/Box-Cox; diff 2 có dấu hiệu over-differencing. Variance theo tháng vẫn không đều.
 - Kiểm tra: pytest 44 passed; notebook chạy trong kernel mới; `jupyter-book build book -W --keep-going` thành công; file raw không đổi, dùng lại cache.
 
+### T13 - 2026-12-05 (yêu cầu A4; phân rã chuỗi)
+- File: `src/timeseries/decomposition.py`, `tests/test_decomposition.py`, `book/timeseries/a4_decomposition.ipynb`, thêm vào `book/_toc.yml`.
+- Chu kỳ 365. STL: `seasonal=13`, `trend=619`, `low_pass=367`, `robust=True`. Tái dựng cả ba phương pháp lệch tối đa 7.1e-15.
+- Trên 3654 ngày chung (2015-07-02 đến 2025-07-02), residual variance ratio: additive 0.0638, multiplicative 0.0640 (quy về °C), STL 0.0629. RMSE 1.938, 1.941, 1.925 °C.
+- Residual còn tự tương quan mạnh (ACF lag 1 từ 0.81 đến 0.83; Ljung-Box p < 0.0001).
+- Deseasonalized: ADF/PP bác bỏ unit root nhưng KPSS (bandwidth tự động) cũng bác bỏ tính dừng, quyết định phụ thuộc bandwidth. Detrended và residual qua cả ba test; detrended vẫn còn mùa vụ (month_r2 khoảng 0.9).
+- Sửa chữ ở A3: đơn vị sai phân là đơn vị gốc, CI của Box-Cox là danh nghĩa, diff 1 cho Granger cần xét từng biến ở T17. Số liệu T12 không đổi.
+- Kiểm tra: pytest 54 passed; notebook chạy trong kernel mới; `jupyter-book build book -W --keep-going` thành công (A1-A4); file raw không đổi.
+
 ## Câu hỏi bên ngoài còn mở
 1. Giảng viên có chấp nhận thư viện ngoài danh sách đề bài không (D05)?
 
@@ -96,4 +105,4 @@ T00-T04, T10-T12 hoàn thành (T01 về kỹ thuật). Đã có chương A1 (EDA
 - T20/T21: pHash, group split; `Target_Spot` và `Tomato_mosaic_virus` không có nhóm lá thật.
 
 ## Task tiếp theo
-T13 Decomposition (A4).
+T14 Features (A5).
