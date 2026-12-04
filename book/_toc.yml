@@ -7,3 +7,4 @@ chapters:
   - file: timeseries/a4_decomposition
   - file: timeseries/a5_features
   - file: timeseries/a6_anomaly
+  - file: timeseries/a7_forecasting

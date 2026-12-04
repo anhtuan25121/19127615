@@ -1,7 +1,7 @@
 # Progress
 
 ## Trạng thái hiện tại
-T00-T04, T10-T15 hoàn thành (T01 về kỹ thuật). Đã có chương A1 (EDA), A2 (imputation), A3 (stationarity), A4 (decomposition), A5 (features) và A6 (anomaly).
+T00-T04, T10-T16 hoàn thành (T01 về kỹ thuật). Đã có chương A1 (EDA), A2 (imputation), A3 (stationarity), A4 (decomposition), A5 (features), A6 (anomaly) và A7 (forecasting).
 
 ## Nhật ký
 ### T00 - 2026-12-04
@@ -117,6 +117,16 @@ T00-T04, T10-T15 hoàn thành (T01 về kỹ thuật). Đã có chương A1 (EDA
 - Không có nhãn thật: không báo cáo precision/recall. Không xóa hay thay quan sát. Kết quả hồi cứu, không dùng làm feature ở T16.
 - Kiểm tra: pytest 86 passed; notebook chạy trong kernel mới; `jupyter-book build book -W --keep-going` thành công (A1-A6); file raw không đổi.
 
+### T16 - 2026-12-05 (yêu cầu A7; dự báo t+1 bằng Random Forest)
+- File: `src/timeseries/forecasting.py`, `tests/test_forecasting.py`, `book/timeseries/a7_forecasting.ipynb`, thêm vào `book/_toc.yml`.
+- Origin = cuối ngày t, target = `T2M` ngày t+1. Chia theo target date: train 2015-01-02 đến 2022-09-12, validation 2022-09-13 đến 2024-05-06, test 2024-05-07 đến 2025-12-31. Sau warm-up 90 ngày: 2722 / 602 / 604 mẫu.
+- PACF trên train (2812 quan sát, max lag 34): lag 1 = 0.987; ứng viên p = {1, 4, 6}; chọn p = 6 theo val RMSE.
+- Đặc trưng: M1 lag; M2 + cyclical; M3 + rolling; M4 + `is_holiday`; M5 + phân rã causal. Chốt M2, `n_estimators=200`, `max_depth=None`, `min_samples_leaf=3`, `max_features=1.0`; fit chỉ trên train.
+- Validation RMSE/MAE (°C): persistence 1.215/0.932; final 1.192/0.899 (tốt hơn 2.0% RMSE).
+- Test RMSE/MAE (°C): persistence 1.098/0.818; M1 1.175/0.894; M2 1.161/0.880; M3 1.150/0.877; M4 1.160/0.886; M5 1.165/0.880; final 1.123/0.857 (kém persistence 2.3% RMSE).
+- Kết luận: Random Forest không vượt persistence trên test; lựa chọn không được đổi sau khi xem test. Test đã được dùng, thử nghiệm sau này cần dữ liệu đánh giá mới hoặc phải ghi là hậu kiểm.
+- Kiểm tra: pytest 98 passed; notebook chạy trong kernel mới; `jupyter-book build book -W --keep-going` thành công (A1-A7); file raw không đổi.
+
 ## Câu hỏi bên ngoài còn mở
 1. Giảng viên có chấp nhận thư viện ngoài danh sách đề bài không (D05)?
 
@@ -125,4 +135,4 @@ T00-T04, T10-T15 hoàn thành (T01 về kỹ thuật). Đã có chương A1 (EDA
 - T20/T21: pHash, group split; `Target_Spot` và `Tomato_mosaic_virus` không có nhóm lá thật.
 
 ## Task tiếp theo
-T16 RF forecasting (A7).
+T17 Granger causality (A8).

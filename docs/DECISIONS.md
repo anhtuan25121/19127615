@@ -41,3 +41,7 @@
 | D37 | A6: ngưỡng chính \|z\| > 3, modified z > 3.5, contamination 0.01; độ nhạy 2.5/3/3.5, 3/3.5/4, 0.005/0.01/0.02 | Quy ước phổ biến; không có nhãn để tối ưu, không chỉnh để các phương pháp khớp nhau | Đã áp dụng (T15) |
 | D38 | Isolation Forest: cửa sổ trailing 7 ngày `T2M` gốc, gán ngày kết thúc, 100 cây, seed 42 | Đơn giản, đúng đề; hạn chế: không biết ngữ cảnh mùa vụ, nhạy với seed | Đã áp dụng (T15) |
 | D39 | Đề xuất STL residual + MAD cho sàng lọc hồi cứu; giữ nguyên mọi quan sát; cờ không làm feature dự báo | Chọn theo thiết kế (bỏ trend, mùa vụ; robust), không phải theo độ chính xác; fit toàn chuỗi gây leakage | Áp dụng |
+| D40 | A7: chia 70/15/phần còn lại theo target date (floor trên 4017 target); fit chỉ trên train, không fit lại trên train+validation; test chỉ dùng sau khi chốt | Đơn giản, không dùng test để chọn | Đã áp dụng (T16) |
+| D41 | p chọn trong ứng viên = độ dài chuỗi lag liên tiếp từ lag 1 có \|PACF\| đạt 0.5, 0.1, 1.96/sqrt(n); chọn bằng val RMSE (p = 6) | Vừa ý nghĩa thống kê vừa độ lớn; không lấy lag xa lẻ loi | Đã áp dụng (T16) |
+| D42 | Đặc trưng phân rã cho dự báo (M5): 3 harmonic fit trên train, trend trailing 30 ngày, residual; không dùng STL toàn chuỗi (chốt D08) | Đề bài A7 yêu cầu chuỗi đã phân rã; STL ở A4 dùng dữ liệu tương lai | Đã áp dụng (T16); M5 là bổ sung ngoài M0-M4 |
+| D43 | Ablation dùng chung `max_features=1/3`; tinh chỉnh 8 cấu hình trên nhóm tốt nhất; chốt M2 với `max_features=1.0` theo val RMSE | Giao thức định trước; kết quả test kém persistence được giữ nguyên | Đã áp dụng (T16) |
