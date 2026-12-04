@@ -76,7 +76,7 @@ Câu thứ hai được chỉnh cho dịch vụ Daily (mẫu trên trang viết 
 | Cột | `image`, `class_label`, `class_idx`, `host`, `disease`, `split`, `leaf_id`, `leaf_grouped` |
 | Upstream tham chiếu | `mohanty/PlantVillage`, revision `9e97599868962bd0079b8db4b7f1efa9185fa1e7` |
 
-Mẫu URL tải: `https://huggingface.co/datasets/geraldmc/plantvillage-full/resolve/f808f2706d3ce50ce14652d2b6863d3cc30cf9c4/<file>` (hai file đã xác nhận mở được và có header `PAR1` [V]). Đọc bằng `pyarrow` (đã duyệt, chưa cài).
+Mẫu URL tải: `https://huggingface.co/datasets/geraldmc/plantvillage-full/resolve/f808f2706d3ce50ce14652d2b6863d3cc30cf9c4/<file>` (hai file đã xác nhận mở được và có header `PAR1` [V]). Đọc bằng `pyarrow==26.0.1`.
 
 **Phạm vi thực nghiệm:** dùng toàn bộ ảnh Tomato hợp lệ (decode được, RGB, đúng kích thước; trùng lặp xử lý theo B1). Subsample chỉ được làm nếu giới hạn tính toán buộc phải thế **và** được phê duyệt riêng.
 
@@ -161,7 +161,52 @@ Phân bố lớp:
 
 ---
 
-## Kiểm tra dữ liệu đầy đủ (chuyển sang task cài đặt)
-1. T04: tải A (API) và B (parquet), ghi checksum; kiểm số ngày, schema, đơn vị, số ảnh theo lớp, ảnh lỗi. Cài và pin `pyarrow`.
-2. T20: pHash, tỷ lệ trùng.
-3. T21: group split và kiểm tra không có nhóm nằm ở hai tập.
+## Kết quả tải và kiểm tra đầy đủ (T04, 2026-12-04)
+
+Lệnh: `python -m src.data_loader`. Số liệu dưới đây tính từ dữ liệu đã tải. Mục này thay cho các ghi chú "chưa tải" của T02 ở trên.
+
+### Part A
+| Mục | Giá trị |
+|---|---|
+| File | `data/raw/timeseries/nasa_power_delhi_2015_2025.json`, 465,699 bytes |
+| API version, ngày truy cập | v2.10.5, 2026-12-04 |
+| SHA-256 file | `97893d4948e6663af317d6f3c6c34e895297ebae1e550fa2794a48774740773e` |
+| SHA-256 giá trị số | `4dfb0a191d90b80dee09c21bf29c3f1d13a1b2998cc117ca9dd8c9a45907fb93` |
+| Số bản ghi | 4018, 2015-01-01 → 2025-12-31, daily đủ ngày |
+| Timestamp trùng | 0 |
+| Sentinel -999 / missing | 0 / 0 ở cả 7 biến |
+| `T2M` min / max | 7.48 / 41.23 °C |
+
+Tải lại lần hai vào thư mục tạm cho giá trị số giống hệt; SHA-256 của file thì khác. Vì vậy dùng hash giá trị số để phát hiện NASA sửa dữ liệu. Cache cục bộ vẫn được kiểm bằng hash file.
+
+### Part B
+| Mục | Giá trị |
+|---|---|
+| Tải | 855,116,934 bytes (2 file parquet), SHA-256 khớp giá trị Hugging Face công bố |
+| Ảnh Tomato | 18,160; hợp lệ 18,160; lỗi 0 |
+| Kích thước | 18,160 ảnh 256×256 RGB, JPEG |
+| Dung lượng ảnh trích ra | 287,949,515 bytes |
+| `leaf_id` rỗng | 0 |
+| `leaf_grouped = false` | 6749 |
+| Nhóm lá tin cậy | 2854 nhóm; không nhóm nào nằm ở hai lớp |
+| Chế độ QUICK | 200 ảnh (20/lớp); 75 ảnh không có nhóm tin cậy. Chỉ smoke test |
+
+| Lớp | Số ảnh | Không có nhóm tin cậy |
+|---|---:|---:|
+| Bacterial_spot | 2127 | 0 |
+| Early_blight | 1000 | 1 |
+| Late_blight | 1909 | 989 |
+| Leaf_Mold | 952 | 0 |
+| Septoria_leaf_spot | 1771 | 771 |
+| Spider_mites Two-spotted_spider_mite | 1676 | 0 |
+| Target_Spot | 1404 | **1404** |
+| Tomato_Yellow_Leaf_Curl_Virus | 5357 | 2619 |
+| Tomato_mosaic_virus | 373 | **373** |
+| healthy | 1591 | 592 |
+
+**Hạn chế quan trọng cho T21:** `Target_Spot` và `Tomato_mosaic_virus` hoàn toàn không có nhóm lá thật. Với hai lớp này chỉ còn pHash để chống leakage, nên metric của chúng cần được diễn giải thận trọng. `leaf_id` của ảnh `leaf_grouped = false` được giữ nguyên trong manifest nhưng không được coi là nhóm lá thật.
+
+FULL mode báo lỗi nếu một trong 10 lớp đã duyệt không có ảnh hợp lệ, hoặc có dưới 5000 ảnh hợp lệ.
+
+### Việc còn lại
+- T20: pHash, tỷ lệ trùng. T21: group split.

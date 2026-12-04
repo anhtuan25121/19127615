@@ -24,4 +24,5 @@ jupyter-book==1.0.4.post1
 ipykernel==7.4.0
 pytest==9.2.0
 
-# Data download library: add after dataset verification (T02)
+# Data loading: reads the PlantVillage Parquet files (downloads use the standard library)
+pyarrow==26.0.1
