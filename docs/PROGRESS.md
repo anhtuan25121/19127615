@@ -1,7 +1,7 @@
 # Progress
 
 ## Trạng thái hiện tại
-T00, T01 (kỹ thuật), T02 hoàn thành; T03 hoàn thành một phần (chờ deploy). Chưa tải trọn dataset, chưa có preprocessing hay kết quả thực nghiệm nào.
+T00–T04 và T10 hoàn thành (T01 về kỹ thuật). Hai dataset đã tải và kiểm tra; đã có EDA A1, chưa có preprocessing.
 
 ## Nhật ký
 ### T00 — 2026-12-04
@@ -39,12 +39,36 @@ T00, T01 (kỹ thuật), T02 hoàn thành; T03 hoàn thành một phần (chờ 
 - Chưa có: commit, push, bật Pages, lần chạy Actions, trang public.
 - Ghi chú: `requirements.txt` chỉ pin package trực tiếp, chưa pin dependency gián tiếp (xem lại ở T31).
 
+### T03 hoàn tất — 2026-12-04
+- Commit `f7715d4`: workflow "Deploy Jupyter Book" `completed / success` ([run](https://github.com/anhtuan25121/19127615/actions/runs/47366415974), kiểm tra qua GitHub API).
+- https://anhtuan25121.github.io/19127615/ trả HTTP 200 khi truy cập ẩn danh.
+
+### T04 — 2026-12-04
+- Tạo `src/config.py`, `src/data_loader.py`, `src/__init__.py`, `tests/test_data_loader.py`, `pytest.ini`; cài và pin `pyarrow==26.0.1`.
+- `pytest`: 15 passed (fixture cục bộ, chặn mạng). `pip check` sạch. Clean build book `-W` exit 0.
+- Chuẩn bị FULL thật: A = 4018 ngày; B = 18,160 ảnh hợp lệ, 10 lớp (chi tiết trong `docs/DATASETS.md`).
+- Từ cache rỗng, hai phần được chạy bằng `--only timeseries` rồi `--only images`; lệnh mặc định (cả hai) chạy lại sau đó dùng cache, 4 giây, không tải lại.
+- Kiểm tra độc lập: 18,160 file, 0 sai SHA-256, không còn file `.part`/`.corrupt`.
+- `data/` bị Git bỏ qua. Chưa commit, chưa push; CI chưa chạy với `pyarrow` (đã xác nhận PyPI có wheel cp311 manylinux).
+
+### T04 rà soát lại — 2026-12-04
+- FULL mode giờ bắt buộc đủ 10 lớp đã duyệt; chạy lại trên cache: 18,160 ảnh hợp lệ, 0 lỗi, `downloaded_now: []`, `reused_extraction: true`.
+
+### T10 — 2026-12-04 (yêu cầu A1; TECH3, TECH4, SUB6)
+- Tạo `src/timeseries/eda.py`, `tests/test_timeseries_eda.py`, `book/timeseries/a1_eda.ipynb`; thêm vào `_toc.yml`.
+- Kết quả thật: n = 4018; `T2M` mean 25.342, std 7.667, min 7.48, median 27.04, max 41.23 °C.
+- max_lag = int(min(36.040, 803.6)) = 36. ACF significant 36/36 (lag 1: 0.987; lag 36: 0.702). PACF |phi| ≥ 0.1 ở lag 1, 2, 3.
+- ACF dài: đáy lag 183 (-0.748), đỉnh lag 363 (0.845).
+- Rolling 7/30/90 trailing: rolling std trung bình 1.222 / 2.010 / 3.730 °C.
+- `pytest`: 21 passed. Notebook chạy trên kernel mới; book build `-W` exit 0; 9 hình; SHA-256 file gốc không đổi.
+- Chưa commit/push; chương này chưa chạy trên CI.
+
 ## Câu hỏi bên ngoài còn mở
 1. Giảng viên có chấp nhận thư viện ngoài danh sách đề bài không (D05)?
 
 ## Việc chuyển sang task sau
-- T04: tải đầy đủ (đã duyệt), kiểm tra toàn bộ, ghi checksum, cài và pin `pyarrow`.
-- T20/T21: pHash, group split; rủi ro leakage còn lại do thiếu leaf ID.
+- T10 trở đi: notebook dùng dữ liệu sẽ khiến CI phải tải dữ liệu (force execution); cần quyết định trước khi đưa notebook ảnh vào `_toc.yml` (855 MB mỗi lần build).
+- T20/T21: pHash, group split; `Target_Spot` và `Tomato_mosaic_virus` không có nhóm lá thật.
 
 ## Task tiếp theo
-Hoàn tất T03: bật Pages (Source: GitHub Actions), commit, push, kiểm tra workflow và trang public rồi mới tick. Sau đó T04.
+T11 Imputation (A2).

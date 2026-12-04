@@ -6,11 +6,11 @@ Trạng thái: [x] xong, [ ] chưa làm. Làm theo thứ tự, mỗi lần một
 - [x] **T00 Initialization** — Chấp nhận: các file docs, README, requirements.txt, cấu hình book tối thiểu đã ghi; requirement matrix phủ A1–A8, B1–B8, TECH, SUB; tình trạng Python được báo cáo.
 - [x] **T01 Environment** (hoàn thành kỹ thuật; D05 chờ giảng viên xác nhận) — Chấp nhận: có `.venv` Python 3.11; cài requirements.txt thành công; `pip check` sạch; `jupyter-book build book` không lỗi; thư viện bổ sung (D05) được xác nhận.
 - [x] **T02 Dataset verification** — Chấp nhận: mỗi dataset có URL, license, số dòng/số ảnh/số lớp, khoảng thời gian, biến, được kiểm tra thực tế; đạt ≥ 2 năm daily và ≥ 5 lớp, ≥ 5000 ảnh; ghi vào DECISIONS và README.
-- [ ] **T03 Repository và GitHub Pages** (hoàn thành một phần: chờ deploy; commit/push cần cho phép) — Chấp nhận: repo cá nhân public; workflow build và deploy chạy xanh; trang index truy cập được.
-- [ ] **T04 config.py và data_loader.py** — Chấp nhận: tải lại dữ liệu từ đầu bằng một lệnh; chỉ dùng đường dẫn tương đối; không có credentials trong code; có test.
+- [x] **T03 Repository và GitHub Pages** — Chấp nhận: repo cá nhân public; workflow build và deploy chạy xanh; trang index truy cập được.
+- [x] **T04 config.py và data_loader.py** — Chấp nhận: tải lại dữ liệu từ đầu bằng một lệnh; chỉ dùng đường dẫn tương đối; không có credentials trong code; có test.
 
 ## Part A — Time Series
-- [ ] **T10 EDA (A1)** — time plot; ACF/PACF với max lag tính và in ra; rolling mean/std 7/30/90.
+- [x] **T10 EDA (A1)** — time plot; ACF/PACF với max lag tính và in ra; rolling mean/std 7/30/90.
 - [ ] **T11 Imputation (A2)** — mask MCAR 5% với seed 42; 5 phương pháp; bảng MAE, RMSE, Ljung-Box p-value.
 - [ ] **T12 Stationarity (A3)** — bảng ADF/KPSS/PP cho chuỗi gốc và sau từng biến đổi; kết luận khi các test mâu thuẫn.
 - [ ] **T13 Decomposition (A4)** — additive, multiplicative, STL; residual variance ratio; lưu chuỗi deseasonalized/detrended.

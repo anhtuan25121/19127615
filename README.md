@@ -8,17 +8,17 @@
 - Part A: Time Series Preprocessing
 - Part B: Image Data Preprocessing
 
-Đồ án đang ở giai đoạn khởi tạo, chưa có kết quả thực nghiệm.
+Đã có phần tải và kiểm tra dữ liệu, và chương [A1 — EDA chuỗi thời gian](book/timeseries/a1_eda.ipynb). Các chương còn lại chưa làm.
 
 ## Dataset
-Chi tiết, hướng dẫn tải lại và hạn chế: [docs/DATASETS.md](docs/DATASETS.md). Dữ liệu đầy đủ chưa được tải.
+Chi tiết, hướng dẫn tải lại và hạn chế: [docs/DATASETS.md](docs/DATASETS.md). Dữ liệu được tải bằng lệnh ở mục "Chuẩn bị dữ liệu".
 
 | Phần | Dataset | Mô tả | License / điều kiện | Link |
 |---|---|---|---|---|
 | A | NASA POWER Daily, Delhi (28.6139, 77.209) | 2015-01-01 → 2025-12-31, `LST`; target `T2M`; thêm `T2M_MAX`, `T2M_MIN`, `RH2M`, `PS`, `WS2M`, `PRECTOTCORR`; reanalysis, không phải trạm đo | Ghi nguồn theo NASA POWER | [API](https://power.larc.nasa.gov/docs/services/api/temporal/daily/), dự phòng: [Hugging Face](https://huggingface.co/datasets/EduDevCommons/global-city-climate-daily) |
 | B | PlantVillage, 10 lớp Tomato (`geraldmc/plantvillage-full` @ `f808f27`) | 18,160 ảnh RGB 256×256 | CC BY-SA 3.0 (mirror khai CC0-1.0) | [Hugging Face](https://huggingface.co/datasets/geraldmc/plantvillage-full), [mohanty/PlantVillage](https://huggingface.co/datasets/mohanty/PlantVillage) |
 
-**Ghi nguồn Part A:** The data was obtained from National Aeronautics and Space Administration (NASA) Langley Research Center's Prediction Of Worldwide Energy Resources (POWER) project funded through the NASA Earth Science Division. Version API và ngày truy cập sẽ được ghi khi tải dữ liệu.
+**Ghi nguồn Part A:** The data was obtained from National Aeronautics and Space Administration (NASA) Langley Research Center's Prediction Of Worldwide Energy Resources (POWER) project funded through the NASA Earth Science Division. The data was obtained from the POWER Project's Daily API, version 2.10.5, on 2026/12/04.
 
 **Ghi nguồn Part B (CC BY-SA 3.0):** Hughes & Salathé (2015), arXiv:1511.08060; Mohanty, Hughes & Salathé (2016), *Frontiers in Plant Science*, 7, 1419. Ảnh dẫn xuất trong book là ảnh đã biến đổi, dùng cùng license.
 
@@ -31,6 +31,43 @@ Cần Python 3.11. Trên Windows PowerShell:
 py -3.11 -m venv .venv
 .venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
+```
+
+## Chuẩn bị dữ liệu
+Một lệnh, chạy từ thư mục gốc sau khi đã cài `requirements.txt`:
+
+```powershell
+.venv\Scripts\python.exe -m src.data_loader
+```
+
+- Tải khoảng 855.6 MB (NASA POWER 0.47 MB, PlantVillage 855.1 MB); cần khoảng 1.15 GB đĩa. Không cần tài khoản hay token.
+- Chạy lại sẽ dùng cache: kiểm tra SHA-256 của file parquet, không tải lại. File hỏng được đổi tên thành `*.corrupt` rồi tải lại.
+- `--mode quick`: 20 ảnh mỗi lớp, **chỉ để phát triển và smoke test**, không dùng làm kết quả. Chế độ này vẫn cần hai file parquet. Chuỗi thời gian luôn đầy đủ.
+- `--only timeseries` hoặc `--only images`: chạy một phần.
+
+| Đầu ra (không commit) | Nội dung |
+|---|---|
+| `data/raw/` | JSON gốc của NASA POWER (kèm `.meta.json`), hai file parquet |
+| `data/processed/tomato_full/` | 18,160 ảnh JPEG, giữ nguyên bytes gốc |
+| `data/processed/manifest_full.csv` | đường dẫn, lớp, kích thước, tính hợp lệ, `leaf_id`, `leaf_grouped`, SHA-256 |
+| `data/processed/report_*.json` | số liệu kiểm tra |
+
+Gọi từ notebook trong `book/`:
+
+```python
+import sys
+from pathlib import Path
+root = next(p for p in [Path.cwd(), *Path.cwd().parents] if (p / "src" / "config.py").is_file())
+sys.path.insert(0, str(root))
+
+from src.data_loader import load_timeseries, prepare_images, iter_images
+ts, ts_report = load_timeseries()
+manifest, img_report = prepare_images("full")
+```
+
+## Kiểm thử
+```powershell
+.venv\Scripts\python.exe -m pytest
 ```
 
 ## Build book
@@ -47,7 +84,7 @@ Kết quả nằm ở `book/_build/html/index.html`. `-W` làm lệnh trả lỗ
 
 ## GitHub Pages
 
-URL dự kiến: https://anhtuan25121.github.io/19127615/ (**chưa xác minh**, chưa deploy thành công).
+Trang đã publish: https://anhtuan25121.github.io/19127615/ (kiểm tra ngày 2026-12-04).
 
 ### Thiết lập một lần
 1. Repository phải public.
@@ -73,5 +110,5 @@ HTML sinh ra không được commit.
 
 ## Link tài nguyên
 - Repository: https://github.com/anhtuan25121/19127615
-- GitHub Pages (dự kiến, chưa xác minh): https://anhtuan25121.github.io/19127615/
+- GitHub Pages: https://anhtuan25121.github.io/19127615/
 - Đề bài: https://hcmus-cs-ta.github.io/lab-book/data-mining/projects/preprocessing/
