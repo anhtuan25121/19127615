@@ -1,7 +1,7 @@
 # Progress
 
 ## Trạng thái hiện tại
-T00-T04, T10, T11 hoàn thành (T01 về kỹ thuật). Đã có chương A1 (EDA) và A2 (imputation).
+T00-T04, T10-T12 hoàn thành (T01 về kỹ thuật). Đã có chương A1 (EDA), A2 (imputation) và A3 (stationarity).
 
 ## Nhật ký
 ### T00 - 2026-12-04
@@ -80,6 +80,14 @@ T00-T04, T10, T11 hoàn thành (T01 về kỹ thuật). Đã có chương A1 (ED
 - `pytest`: 29 passed; book build `-W` exit 0; SHA-256 dữ liệu gốc không đổi; dùng cache.
 - Chưa commit/push; chương A2 chưa chạy trên CI.
 
+### T12 - 2026-12-05 (yêu cầu A3; kiểm định tính dừng và biến đổi)
+- File: `src/timeseries/stationarity.py`, `tests/test_stationarity.py`, `book/timeseries/a3_stationarity.ipynb`, thêm vào `book/_toc.yml`.
+- Chuỗi gốc `T2M` (n = 4018, đặc tả `c`): ADF -5.345 (p < 0.0001, 31 lag), KPSS 0.0366 (p > 0.10, bandwidth 39), PP -4.359 (p = 0.0003). Đặc tả `ct` cho cùng quyết định.
+- Cả chuỗi gốc, diff 1, diff 2, log, Box-Cox (lambda = 1.2176, CI 95% [1.1173, 1.3185]), seasonal diff 365, log + diff 1, Box-Cox + diff 1 đều: bác bỏ unit root, KPSS không bác bỏ tính dừng.
+- Test không phát hiện mùa vụ cố định: trung bình tháng giải thích 89.0% phương sai chuỗi gốc; chuỗi giả lập chỉ có mùa vụ cũng qua cả ba test.
+- Đề xuất: diff 1 khi phân tích thống kê cần chuỗi gần dừng; không dùng log/Box-Cox; diff 2 có dấu hiệu over-differencing. Variance theo tháng vẫn không đều.
+- Kiểm tra: pytest 44 passed; notebook chạy trong kernel mới; `jupyter-book build book -W --keep-going` thành công; file raw không đổi, dùng lại cache.
+
 ## Câu hỏi bên ngoài còn mở
 1. Giảng viên có chấp nhận thư viện ngoài danh sách đề bài không (D05)?
 
@@ -88,4 +96,4 @@ T00-T04, T10, T11 hoàn thành (T01 về kỹ thuật). Đã có chương A1 (ED
 - T20/T21: pHash, group split; `Target_Spot` và `Tomato_mosaic_virus` không có nhóm lá thật.
 
 ## Task tiếp theo
-T12 Stationarity (A3).
+T13 Decomposition (A4).

@@ -30,3 +30,5 @@
 | D26 | A2: che `round(0.05·n)` điểm, không che ngày đầu/cuối; seed 42; 30 seed (0-29) chỉ để sensitivity | Mọi phương pháp chấm trên cùng một tập điểm | Áp dụng |
 | D27 | A2: Ljung-Box trên sai số tại điểm che theo thứ tự thời gian, h = 10 (thêm 5, 20); không điền 0 vào ngày khác | Điểm che cách nhau không đều; đây không phải kiểm định tự tương quan hằng ngày | Áp dụng |
 | D28 | Linear chỉ dùng cho tái tạo ngoại tuyến; pipeline dự báo chỉ được dùng cách điền causal (xác nhận D07) | Nội suy hai phía dùng giá trị tương lai | Áp dụng |
+| D29 | A3: đặc tả chính `c`, `ct` báo cáo riêng; alpha 0.05; ADF chọn lag bằng AIC, KPSS và PP dùng bandwidth tự động; p-value KPSS ngoài bảng ghi dạng bất đẳng thức | A1 không thấy trend đơn điệu; không báo cáo giá trị chặn như giá trị chính xác | Đã áp dụng (T12) |
+| D30 | Khi cần chuỗi gần dừng cho phân tích thống kê dùng diff 1; không dùng log/Box-Cox; không bắt buộc biến đổi target cho Random Forest | Test không phân biệt được các biến đổi; chọn theo mùa vụ còn lại, variance, ACF, số quan sát | Đề xuất, xem lại sau T13 và T16 |

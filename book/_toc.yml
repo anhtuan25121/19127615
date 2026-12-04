@@ -3,3 +3,4 @@ root: index
 chapters:
   - file: timeseries/a1_eda
   - file: timeseries/a2_imputation
+  - file: timeseries/a3_stationarity
