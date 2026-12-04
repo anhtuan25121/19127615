@@ -1,6 +1,6 @@
 # Project Plan
 
-CSC14004 — Data Mining and Applications. Đồ án cá nhân: Nguyễn Anh Tuấn (19127615).
+CSC14004 - Data Mining and Applications. Đồ án cá nhân: Nguyễn Anh Tuấn (19127615).
 Nguồn yêu cầu: [REQUIREMENTS.md](REQUIREMENTS.md). Trạng thái: [PROGRESS.md](PROGRESS.md).
 
 ## 1. Mục tiêu
@@ -33,7 +33,7 @@ Markdown lý thuyết và công thức → code → in kết quả lưu trong bi
 ## 4. Requirement matrix
 M = bắt buộc; N = [Nâng cao] (điểm thưởng, một phần có trong rubric, dự kiến làm đủ).
 
-### Part A — Time Series
+### Part A - Time Series
 | ID | Loại | Yêu cầu | Task |
 |---|---|---|---|
 | A1 | M | Dataset ≥ 2 năm, daily/hourly; time plot, nhận xét trend/seasonality/noise; ACF, PACF với max lag cụ thể min(10·log10(n), n/5); rolling mean/std cửa sổ 7, 30, 90. EDA trước tiền xử lý | T02, T10 |
@@ -45,11 +45,11 @@ M = bắt buộc; N = [Nâng cao] (điểm thưởng, một phần có trong rub
 | A7 | M | Lag t−1…t−p (p từ PACF), rolling, time features, chuỗi đã phân rã; Random Forest Regressor dự báo t+1; MAE, RMSE trên test | T16 |
 | A8 | N | Granger causality; ma trận nhân quả và directed graph | T17 |
 
-### Part B — Image
+### Part B - Image
 | ID | Loại | Yêu cầu | Task |
 |---|---|---|---|
 | B1 | M | ≥ 5 lớp, ≥ 5000 ảnh; histogram và KDE theo kênh trên toàn tập; tỷ lệ lớp, kiểm tra imbalance > 3×; pHash: tỷ lệ trùng và xử lý; mean/std intensity theo lớp với boxplot | T02, T20 |
-| B2 | M | Mọi kỹ thuật được đo định lượng; ablation trước/sau bằng Logistic Regression | T21, T22–T25 |
+| B2 | M | Mọi kỹ thuật được đo định lượng; ablation trước/sau bằng Logistic Regression | T21, T22-T25 |
 | B3 | M | Resize 32, 64, 128; SSIM, PSNR so với ảnh gốc; đường cong SSIM; biện luận lựa chọn | T22 |
 | B4 | M | RGB, Grayscale, HSV, LAB; explained variance PCA k=50; thảo luận | T23 |
 | B5 | M | Min-Max [0,1], Min-Max [−1,1], global Z-score, per-channel Z-score; KS test trước/sau, p-value và diễn giải | T24 |
@@ -84,10 +84,10 @@ M = bắt buộc; N = [Nâng cao] (điểm thưởng, một phần có trong rub
 | Tiêu chí | Điểm | Task |
 |---|---:|---|
 | A: stationarity và STL | 10 | T12, T13 |
-| A: anomaly và feature matrix | 10 | T14–T16 |
+| A: anomaly và feature matrix | 10 | T14-T16 |
 | A: RF forecasting và Granger | 10 | T16, T17 |
 | B: pHash, class imbalance, KS | 10 | T20, T24 |
-| B: preprocessing đúng, SSIM, PSNR | 10 | T22–T25 |
+| B: preprocessing đúng, SSIM, PSNR | 10 | T22-T25 |
 | B: ablation, PCA, t-SNE | 10 | T21, T23, T25, T26 |
 | Mã sạch, tái sản xuất được | 10 | mọi task, T31 |
 | Repository, cấu trúc book, README | 10 | T03, T31 |

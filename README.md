@@ -1,6 +1,6 @@
-# Data Preprocessing — Time Series và Image
+# Data Preprocessing - Time Series và Image
 
-- Môn học: CSC14004 — Data Mining and Applications
+- Môn học: CSC14004 - Data Mining and Applications
 - Sinh viên: Nguyễn Anh Tuấn
 - MSSV: 19127615
 
@@ -8,7 +8,7 @@
 - Part A: Time Series Preprocessing
 - Part B: Image Data Preprocessing
 
-Đã có phần tải và kiểm tra dữ liệu, chương [A1 — EDA](book/timeseries/a1_eda.ipynb) và [A2 — Imputation](book/timeseries/a2_imputation.ipynb). Các chương còn lại chưa làm.
+Đã có phần tải và kiểm tra dữ liệu, chương [A1 - EDA](book/timeseries/a1_eda.ipynb) và [A2 - Imputation](book/timeseries/a2_imputation.ipynb). Các chương còn lại chưa làm.
 
 ## Dataset
 Chi tiết, hướng dẫn tải lại và hạn chế: [docs/DATASETS.md](docs/DATASETS.md). Dữ liệu được tải bằng lệnh ở mục "Chuẩn bị dữ liệu".
@@ -101,12 +101,12 @@ Workflow [.github/workflows/deploy.yml](.github/workflows/deploy.yml) chạy khi
 HTML sinh ra không được commit.
 
 ## Cấu trúc
-- `book/` — nguồn Jupyter Book (notebook và báo cáo)
-- `src/` — hàm Python được notebook import
-- `data/` — dữ liệu (không commit)
-- `results/` — kết quả nhỏ cần giữ
-- `tests/` — kiểm thử
-- `docs/` — yêu cầu, kế hoạch, task, tiến độ, quyết định
+- `book/` - nguồn Jupyter Book (notebook và báo cáo)
+- `src/` - hàm Python được notebook import
+- `data/` - dữ liệu (không commit)
+- `results/` - kết quả nhỏ cần giữ
+- `tests/` - kiểm thử
+- `docs/` - yêu cầu, kế hoạch, task, tiến độ, quyết định
 
 ## Link tài nguyên
 - Repository: https://github.com/anhtuan25121/19127615

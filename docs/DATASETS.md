@@ -1,4 +1,4 @@
-# Datasets — lựa chọn đã duyệt và so sánh (T02)
+# Datasets - lựa chọn đã duyệt và so sánh (T02)
 
 Ngày kiểm tra: 2026-12-04. **Trạng thái: đã được sinh viên phê duyệt (2026-12-04).** Cấu hình chốt nằm ở mục "Dataset đã chốt"; các bảng so sánh bên dưới giữ làm căn cứ lựa chọn.
 
@@ -13,7 +13,7 @@ Chưa tải trọn dataset nào của ba ứng viên mỗi phần. Chỉ dùng: 
 
 ## Dataset đã chốt
 
-### Part A — NASA POWER Daily, Delhi
+### Part A - NASA POWER Daily, Delhi
 | Mục | Giá trị |
 |---|---|
 | Nguồn chính | NASA POWER Daily Point API (chính thức), `api.v2.10.5` khi kiểm tra [V] |
@@ -65,7 +65,7 @@ NASA có thể xử lý lại dữ liệu giữa các version, nên checksum dù
 
 Câu thứ hai được chỉnh cho dịch vụ Daily (mẫu trên trang viết "Hourly"); điền version và ngày truy cập thật khi tải. Trang này cũng đề nghị người dùng gửi thông báo về công bố/sản phẩm đến `larc-power-project@mail.nasa.gov` (tự nguyện; chưa gửi). Không tìm thấy mã license chuẩn trên trang đã đọc.
 
-### Part B — PlantVillage, 10 lớp Tomato
+### Part B - PlantVillage, 10 lớp Tomato
 | Mục | Giá trị |
 |---|---|
 | Repo | `geraldmc/plantvillage-full` |
@@ -96,7 +96,7 @@ Mẫu URL tải: `https://huggingface.co/datasets/geraldmc/plantvillage-full/res
 
 ## So sánh ứng viên Part A
 
-| | A1: Global City Climate (NASA POWER), lọc Delhi | A2: Daily Delhi Climate | A3: Boston Weather 2013–2023 |
+| | A1: Global City Climate (NASA POWER), lọc Delhi | A2: Daily Delhi Climate | A3: Boston Weather 2013-2023 |
 |---|---|---|---|
 | Nguồn | [HF](https://huggingface.co/datasets/EduDevCommons/global-city-climate-daily) | [Kaggle](https://www.kaggle.com/datasets/sumanthvrao/daily-climate-time-series-data) | [Kaggle](https://www.kaggle.com/datasets/swaroopmeher/boston-weather-2013-2023) |
 | Truy cập ẩn danh [V] | Được, không gated | Được | Được |

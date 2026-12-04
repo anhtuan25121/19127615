@@ -1,15 +1,15 @@
-# Data Preprocessing — Yêu cầu đồ án
+# Data Preprocessing - Yêu cầu đồ án
 
 > Nguồn: nội dung đề bài chính thức do sinh viên cung cấp từ https://hcmus-cs-ta.github.io/lab-book/data-mining/projects/preprocessing/ . Tài liệu này hệ thống hóa toàn bộ yêu cầu áp dụng cho hai hướng đã chọn; không phải bản sao nguyên văn toàn bộ đề bài. Các hướng Tabular và Text không được chọn nên được lược bỏ.
 
 ## 1. Phạm vi
-- Đồ án cá nhân CSC14004 — Nguyễn Anh Tuấn, MSSV 19127615.
+- Đồ án cá nhân CSC14004 - Nguyễn Anh Tuấn, MSSV 19127615.
 - Phần (a): chọn đúng một trong Tabular và Time Series. Đã chọn Time Series (30%).
 - Phần (b): chọn đúng một trong Image và Text. Đã chọn Image (30%).
 - Chất lượng mã nguồn và cuốn book: 40%.
 - [Nâng cao] là yêu cầu mang lại điểm thưởng theo mô tả đề bài; tổng điểm tối đa 100%. Một số nội dung nâng cao xuất hiện trong rubric, nên cần chú ý khi triển khai.
 
-## 2. Phần A — Time Series (30%)
+## 2. Phần A - Time Series (30%)
 ### A1. Dataset và EDA trước tiền xử lý
 - Dataset trải dài ít nhất 2 năm, tần suất ngày hoặc giờ. Gợi ý: chứng khoán, thời tiết/khí hậu, năng lượng, COVID-19.
 - Vẽ time plot, nhận xét trend, seasonality và noise.
@@ -48,7 +48,7 @@
 - Với dữ liệu đa biến, kiểm định liệu X có Granger-cause Y hay không.
 - Lập ma trận nhân quả và trực quan hóa đồ thị có hướng.
 
-## 3. Phần B — Image Data (30%)
+## 3. Phần B - Image Data (30%)
 ### B1. Dataset và EDA trước tiền xử lý
 - Dataset ít nhất 5 lớp và 5000 ảnh. Gợi ý: Chest X-Ray, NIH Chest X-rays, New Plant Diseases Dataset.
 - Tính và trực quan hóa phân phối pixel toàn tập bằng histogram và KDE theo từng kênh màu.
@@ -122,9 +122,9 @@
 | Các chương báo cáo: phân tích so sánh, thảo luận | 20% |
 | Tổng | 100% |
 
-- Xuất sắc (90–100% điểm phần): kết quả đúng, phân tích sâu, diễn giải thống kê chặt chẽ, nhận xét phê bình.
-- Tốt (70–89%): kết quả đúng hoặc hợp lý, có phân tích nhưng thiếu chiều sâu hoặc kiểm định.
-- Đạt (50–69%): cài đặt đúng nhưng thiếu phân tích hoặc so sánh, lập luận chưa thuyết phục.
+- Xuất sắc (90-100% điểm phần): kết quả đúng, phân tích sâu, diễn giải thống kê chặt chẽ, nhận xét phê bình.
+- Tốt (70-89%): kết quả đúng hoặc hợp lý, có phân tích nhưng thiếu chiều sâu hoặc kiểm định.
+- Đạt (50-69%): cài đặt đúng nhưng thiếu phân tích hoặc so sánh, lập luận chưa thuyết phục.
 - Chưa đạt (<50%): kỹ thuật không phù hợp, thiếu nhiều yêu cầu, book không build được hoặc trình bày khó hiểu.
 
 ## 7. Quyết định triển khai của sinh viên (không phải yêu cầu cứng của giảng viên)

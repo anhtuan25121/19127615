@@ -72,6 +72,14 @@
 7. Update docs/PROGRESS.md.
 8. Stop after completing the assigned task.
 
+## Writing Style
+Applies to notebooks, README.md, book/index.md, docs, chart titles and all new content.
+- Use the short hyphen (-). Never use em dashes or en dashes (Unicode U+2014, U+2013).
+- Write natural, concise Vietnamese, as a university student writing a technical report.
+- No elaborate wording, repeated explanations, or generic introductory and concluding sentences.
+- Keep technical terminology, mathematical notation, formulas, citations, experimental results and statistical interpretations intact.
+- Style edits must not change command-line arguments, Python operators, URLs, dataset identifiers or functional code.
+
 ## Context and Token Efficiency
 - Do not scan the entire repository unnecessarily.
 - Do not read raw datasets, binary images, PDFs, or generated HTML as text.

@@ -27,6 +27,6 @@
 | D23 | Notebook tự tải dữ liệu qua `data_loader`; CI tải NASA POWER ở mỗi lần build | Đề yêu cầu mã chuẩn bị dữ liệu chạy từ notebook. Build phụ thuộc API; nếu API lỗi thì build fail rõ ràng (D20) | Áp dụng cho Part A; Part B cần quyết định riêng (855 MB) |
 | D24 | EDA dùng toàn chuỗi chỉ để mô tả; số lag `p` cho dự báo chọn lại trên train ở T16 | Tránh leakage | Áp dụng |
 | D25 | A2: polynomial bậc 2/3 = đa thức cục bộ qua k+1 quan sát gần nhất (luôn có điểm hai phía; cách đều thì lấy điểm sớm hơn); cubic spline = một spline *not-a-knot* toàn chuỗi | `pandas.interpolate(polynomial, order=3)` trùng cubic spline (lệch tối đa 1.4e-14) nên không phải cấu hình riêng | Áp dụng |
-| D26 | A2: che `round(0.05·n)` điểm, không che ngày đầu/cuối; seed 42; 30 seed (0–29) chỉ để sensitivity | Mọi phương pháp chấm trên cùng một tập điểm | Áp dụng |
+| D26 | A2: che `round(0.05·n)` điểm, không che ngày đầu/cuối; seed 42; 30 seed (0-29) chỉ để sensitivity | Mọi phương pháp chấm trên cùng một tập điểm | Áp dụng |
 | D27 | A2: Ljung-Box trên sai số tại điểm che theo thứ tự thời gian, h = 10 (thêm 5, 20); không điền 0 vào ngày khác | Điểm che cách nhau không đều; đây không phải kiểm định tự tương quan hằng ngày | Áp dụng |
 | D28 | Linear chỉ dùng cho tái tạo ngoại tuyến; pipeline dự báo chỉ được dùng cách điền causal (xác nhận D07) | Nội suy hai phía dùng giá trị tương lai | Áp dụng |
