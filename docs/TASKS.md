@@ -20,7 +20,7 @@ Trạng thái: [x] xong, [ ] chưa làm. Làm theo thứ tự, mỗi lần một
 - [x] **T17 Granger (A8, nâng cao)** - kiểm tra stationarity trước; ma trận p-value; directed graph; nêu rõ không phải nhân quả thực.
 
 ## Part B - Image
-- [ ] **T20 EDA (B1)** - thống kê lớp và tỷ lệ imbalance; histogram/KDE theo kênh; pHash với ngưỡng, tỷ lệ trùng, cách xử lý; boxplot theo lớp.
+- [x] **T20 EDA (B1)** - thống kê lớp và tỷ lệ imbalance; histogram/KDE theo kênh; pHash với ngưỡng, tỷ lệ trùng, cách xử lý; boxplot theo lớp.
 - [ ] **T21 Split và baseline ablation (B2)** - split sau khi dedup, nhóm near-duplicate cùng split; Logistic Regression baseline; metric cố định.
 - [ ] **T22 Resize (B3)** - 32/64/128; SSIM, PSNR; SSIM curve; ablation; biện luận.
 - [ ] **T23 Color spaces (B4)** - 4 không gian; explained variance k=50 (fit trên train); ablation; thảo luận.

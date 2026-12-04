@@ -49,3 +49,8 @@
 | D45 | A8: lag chính = BIC của VAR 7 biến (4), tối đa 14; lag khác chỉ là độ nhạy | Không chọn lag theo số kết quả có ý nghĩa | Đã áp dụng (T17) |
 | D46 | A8: BH-FDR trên 42 test (Holm để đối chiếu); đồ thị theo p đã hiệu chỉnh; ma trận hàng = source | Kiểm soát false positive khi test nhiều | Đã áp dụng (T17) |
 | D47 | A8: conditional VAR loại `T2M_MAX`, `T2M_MIN`; vẽ đồ thị bằng matplotlib, không thêm `networkx` vào requirements | Chồng lấn với `T2M`; không cần dependency mới | Đã áp dụng (T17) |
+| D48 | B1: cường độ = BT.601 luma, std population; histogram 256 bin trên mọi pixel; KDE trên 10 pixel mỗi ảnh (seed 42), bandwidth Scott | KDE trên toàn bộ pixel quá đắt; mẫu phủ mọi ảnh | Đã áp dụng (T20) |
+| D49 | pHash `hash_size=8`, ngưỡng ứng viên d≤5 (thực chất ≤4 vì khoảng cách luôn chẵn); khảo sát 2/5/8; tìm chính xác mọi cặp (chốt ngưỡng của D13) | d≤2 sót cặp trông cùng lá; d≥6 nhiều false positive, d=8 nối chuỗi | Đã áp dụng (T20) |
+| D50 | Chỉ loại ảnh trùng pixel: cùng lớp giữ 1 (ưu tiên `leaf_id` tin cậy, rồi `image_id` nhỏ nhất); khác lớp loại hết. Gần trùng chỉ gộp nhóm, kể cả khác lớp. Không xóa file | Gộp thừa không gây leakage; không tự sửa nhãn | Đã áp dụng (T20) |
+| D51 | Không dùng số `Leaf <n>` trong tên file để gộp nhóm | Ý nghĩa chưa kiểm chứng | Còn mở, quyết định ở T21 |
+| D52 | Part B trên CI: notebook tự tải qua `data_loader` (giải quyết phần còn mở của D23); không đổi workflow, không dùng QUICK | Tái sản xuất từ đầu; rủi ro tải 855 MB từ Hugging Face | Đã áp dụng (T20); chưa kiểm chứng trên CI |

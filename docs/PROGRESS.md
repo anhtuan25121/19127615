@@ -1,7 +1,7 @@
 # Progress
 
 ## Trạng thái hiện tại
-T00-T04, T10-T17 hoàn thành (T01 về kỹ thuật). Đã có chương A1 (EDA), A2 (imputation), A3 (stationarity), A4 (decomposition), A5 (features), A6 (anomaly), A7 (forecasting) và A8 (Granger).
+T00-T04, T10-T17, T20 hoàn thành (T01 về kỹ thuật). Đã có chương A1 (EDA), A2 (imputation), A3 (stationarity), A4 (decomposition), A5 (features), A6 (anomaly), A7 (forecasting), A8 (Granger) và B1 (EDA ảnh).
 
 ## Nhật ký
 ### T00 - 2026-12-04
@@ -150,12 +150,29 @@ T00-T04, T10-T17 hoàn thành (T01 về kỹ thuật). Đã có chương A1 (EDA
 | A7 Forecasting | `a7_forecasting` | Random Forest không vượt persistence trên test (RMSE 1.123 so với 1.098 °C) |
 | A8 Granger | `a8_granger` | 40/42 quan hệ có ý nghĩa sau BH, effect phần lớn nhỏ |
 
+### T20 - 2026-12-05 (yêu cầu B1; EDA ảnh và pHash)
+- File: `src/image/__init__.py`, `src/image/eda.py`, `tests/test_image_eda.py`, `book/image/b1_eda.ipynb`; `book/_toc.yml` chia hai part (đường dẫn A1-A8 không đổi).
+- FULL: 18,160 ảnh hợp lệ, 0 lỗi, 256×256 RGB, 10 lớp; 6749 ảnh không có nhóm lá tin cậy; 2854 nhóm lá. Manifest và ảnh T04 không đổi.
+- Imbalance ratio 14.36 (5357 / 373), vượt ngưỡng 3.
+- Histogram mọi pixel: mean R/G/B = 114.7 / 118.7 / 102.1. KDE: 10 pixel mỗi ảnh (181,600 mỗi kênh, seed 42), bandwidth Scott 3.7-4.5; TV distance so với histogram đầy đủ khoảng 0.013.
+- Cường độ `0.299R+0.587G+0.114B`, std population: mean theo lớp 104.9-130.9; eta² khoảng 0.15.
+- Trùng tuyệt đối: 14 nhóm, 28 ảnh, 14 ảnh dư (0.077%); không khác lớp.
+- pHash 64 bit: mọi hash có 32 bit 1 nên khoảng cách luôn chẵn. Số cặp ở ngưỡng 2/5/8: 22 / 66 / 2133; cặp khác lớp 0 / 4 / 929.
+- pHash chỉ tìm được 1 trên 17,109 cặp cùng lá ở d≤5: không thay được `leaf_id`.
+- Nhóm (leaf_id tin cậy + pixel + pHash d≤5): 9538 nhóm, lớn nhất 8; 4 nhóm khác lớp (26 ảnh, false positive theo quan sát). Giữ 18,146 ảnh, đủ 10 lớp.
+- Đánh giá bằng mắt trên mẫu do công cụ AI thực hiện khi viết notebook; sinh viên cần xem lại trước khi vấn đáp.
+- Thời gian: đọc và tính 18,160 ảnh khoảng 35 s (đã có OS cache) đến 165 s (file vừa trích); trích từ parquet 21 s; tìm cặp và nhóm 2 s; notebook với cache khoảng 20 s; RAM đỉnh khoảng 0.8 GB; artifact 13 MB.
+- Kiểm tra: pytest 120 passed; pip check sạch; notebook chạy trong kernel mới; `jupyter-book build book -W --keep-going` thành công (A1-A8, B1); dựng lại từ đầu vào thư mục tạm cho manifest, hash, histogram giống hệt.
+- CI: workflow không đổi; runner sạch sẽ tải khoảng 855 MB từ Hugging Face trong notebook. Chưa chạy thử trên CI.
+
 ## Câu hỏi bên ngoài còn mở
 1. Giảng viên có chấp nhận thư viện ngoài danh sách đề bài không (D05)?
 
 ## Việc chuyển sang task sau
 - T10 trở đi: notebook dùng dữ liệu sẽ khiến CI phải tải dữ liệu (force execution); cần quyết định trước khi đưa notebook ảnh vào `_toc.yml` (855 MB mỗi lần build).
-- T20/T21: pHash, group split; `Target_Spot` và `Tomato_mosaic_virus` không có nhóm lá thật.
+- T21: split theo `group_id` trong `related_groups.csv`, chỉ lấy ảnh `keep`; `Target_Spot`, `Tomato_mosaic_virus` gần như không được bảo vệ khỏi leakage.
+- T21: quyết định có dùng số `Leaf <n>` trong tên file (1577 ảnh) để gộp nhóm hay không; cần kiểm chứng trước.
+- CI: theo dõi lần build đầu có notebook ảnh (tải 855 MB).
 
 ## Task tiếp theo
-T20 EDA (B1).
+T21 Split và baseline ablation (B2).

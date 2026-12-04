@@ -8,7 +8,7 @@
 - Part A: Time Series Preprocessing
 - Part B: Image Data Preprocessing
 
-Đã có phần tải và kiểm tra dữ liệu, chương [A1 - EDA](book/timeseries/a1_eda.ipynb), [A2 - Imputation](book/timeseries/a2_imputation.ipynb), [A3 - Stationarity](book/timeseries/a3_stationarity.ipynb), [A4 - Decomposition](book/timeseries/a4_decomposition.ipynb), [A5 - Features](book/timeseries/a5_features.ipynb), [A6 - Anomaly](book/timeseries/a6_anomaly.ipynb), [A7 - Forecasting](book/timeseries/a7_forecasting.ipynb) và [A8 - Granger](book/timeseries/a8_granger.ipynb). Các chương còn lại chưa làm.
+Đã có phần tải và kiểm tra dữ liệu, chương [A1 - EDA](book/timeseries/a1_eda.ipynb), [A2 - Imputation](book/timeseries/a2_imputation.ipynb), [A3 - Stationarity](book/timeseries/a3_stationarity.ipynb), [A4 - Decomposition](book/timeseries/a4_decomposition.ipynb), [A5 - Features](book/timeseries/a5_features.ipynb), [A6 - Anomaly](book/timeseries/a6_anomaly.ipynb), [A7 - Forecasting](book/timeseries/a7_forecasting.ipynb) và [A8 - Granger](book/timeseries/a8_granger.ipynb); phần ảnh có [B1 - EDA ảnh](book/image/b1_eda.ipynb). Các chương còn lại chưa làm.
 
 ## Dataset
 Chi tiết, hướng dẫn tải lại và hạn chế: [docs/DATASETS.md](docs/DATASETS.md). Dữ liệu được tải bằng lệnh ở mục "Chuẩn bị dữ liệu".
@@ -51,6 +51,15 @@ Một lệnh, chạy từ thư mục gốc sau khi đã cài `requirements.txt`:
 | `data/processed/tomato_full/` | 18,160 ảnh JPEG, giữ nguyên bytes gốc |
 | `data/processed/manifest_full.csv` | đường dẫn, lớp, kích thước, tính hợp lệ, `leaf_id`, `leaf_grouped`, SHA-256 |
 | `data/processed/report_*.json` | số liệu kiểm tra |
+
+Phân tích ảnh B1 (histogram, SHA-256, pHash, bảng giữ/loại và nhóm ảnh), ghi vào `data/processed/image/eda_full/`:
+
+```powershell
+.venv\Scripts\python.exe -m src.image.eda              # dùng cache nếu khớp
+.venv\Scripts\python.exe -m src.image.eda --recompute  # tính lại từ ảnh
+```
+
+Notebook B1 tự tải dữ liệu nếu máy chưa có, kể cả trên CI (khoảng 855 MB).
 
 Gọi từ notebook trong `book/`:
 

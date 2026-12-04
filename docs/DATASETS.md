@@ -208,5 +208,12 @@ Tải lại lần hai vào thư mục tạm cho giá trị số giống hệt; S
 
 FULL mode báo lỗi nếu một trong 10 lớp đã duyệt không có ảnh hợp lệ, hoặc có dưới 5000 ảnh hợp lệ.
 
+### Kết quả B1 (T20)
+- Trùng tuyệt đối: 14 nhóm, 14 ảnh dư (Late blight 8, healthy 6). Còn 18,146 ảnh sau khi loại.
+- pHash d≤5: 66 cặp ứng viên, 4 cặp khác lớp; 9538 nhóm khi kết hợp `leaf_id` tin cậy.
+- pHash không nhận ra các góc chụp khác nhau của một lá (1/17,109 cặp cùng lá ở d≤5).
+- 1577 ảnh thiếu nhóm lá có `Leaf <số>` trong tên file gốc; chưa kiểm chứng, chưa dùng.
+- License: hai khai báo (CC0-1.0 và CC BY-SA 3.0) vẫn chưa được giải quyết; dự án áp dụng CC BY-SA 3.0.
+
 ### Việc còn lại
-- T20: pHash, tỷ lệ trùng. T21: group split.
+- T21: group split.

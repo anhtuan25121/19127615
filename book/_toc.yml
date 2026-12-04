@@ -1,11 +1,16 @@
 format: jb-book
 root: index
-chapters:
-  - file: timeseries/a1_eda
-  - file: timeseries/a2_imputation
-  - file: timeseries/a3_stationarity
-  - file: timeseries/a4_decomposition
-  - file: timeseries/a5_features
-  - file: timeseries/a6_anomaly
-  - file: timeseries/a7_forecasting
-  - file: timeseries/a8_granger
+parts:
+  - caption: Part A - Time Series
+    chapters:
+      - file: timeseries/a1_eda
+      - file: timeseries/a2_imputation
+      - file: timeseries/a3_stationarity
+      - file: timeseries/a4_decomposition
+      - file: timeseries/a5_features
+      - file: timeseries/a6_anomaly
+      - file: timeseries/a7_forecasting
+      - file: timeseries/a8_granger
+  - caption: Part B - Image
+    chapters:
+      - file: image/b1_eda
