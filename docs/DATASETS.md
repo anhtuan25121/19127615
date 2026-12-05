@@ -215,5 +215,24 @@ FULL mode báo lỗi nếu một trong 10 lớp đã duyệt không có ảnh h�
 - 1577 ảnh thiếu nhóm lá có `Leaf <số>` trong tên file gốc; chưa kiểm chứng, chưa dùng.
 - License: hai khai báo (CC0-1.0 và CC BY-SA 3.0) vẫn chưa được giải quyết; dự án áp dụng CC BY-SA 3.0.
 
-### Việc còn lại
-- T21: group split.
+### Split cố định và nhóm phòng ngừa (T21, T21B)
+- Train/val/test = 12,703 / 2,722 / 2,721 (18,146 ảnh), chia theo nhóm, seed 42.
+- SHA-256 manifest: `e13890887b36b55c7bfa9470a34d2a7247d71f6d27b438664456a4a7c85361b3` (thay split tạm `56ecac1b...`, chưa commit).
+
+| Lớp | Train | Val | Test | Tổng |
+|---|---:|---:|---:|---:|
+| Bacterial_spot | 1480 | 323 | 324 | 2127 |
+| Early_blight | 707 | 148 | 145 | 1000 |
+| Late_blight | 1331 | 285 | 285 | 1901 |
+| Leaf_Mold | 672 | 140 | 140 | 952 |
+| Septoria_leaf_spot | 1239 | 267 | 265 | 1771 |
+| Spider_mites Two-spotted_spider_mite | 1172 | 252 | 252 | 1676 |
+| Target_Spot | 983 | 210 | 211 | 1404 |
+| Tomato_Yellow_Leaf_Curl_Virus | 3749 | 804 | 804 | 5357 |
+| Tomato_mosaic_virus | 260 | 56 | 57 | 373 |
+| healthy | 1110 | 237 | 238 | 1585 |
+
+- **Nhóm xác minh:** `leaf_id` tin cậy (11,411 ảnh). **Nhóm phòng ngừa (chưa xác minh):** số `Leaf <n>` theo namespace `GH_HL`, `GHLB` (gồm `GHLB_PS`), `GHLB2`, `GHLB2ES` (1,565 ảnh). Không dùng `UF.GRC_BS_Lab`. Cả hai kết hợp với ảnh trùng pixel và pHash d≤5.
+- 6,735 ảnh (37.12%) không có danh tính lá xác minh, trong đó 5,170 ảnh không có thông tin nào; không thể bảo đảm hết leakage cùng lá.
+- `GH_HL` 170 và 173 xuất hiện ở cả Late blight và healthy (dấu hiệu nhiễu nhãn); nhãn giữ nguyên.
+- Leaf map gốc: `spMohanty/PlantVillage-Dataset` @ `7f7ecc7`, `leaf_grouping/filtered_leafmaps/` (3 file, SHA-256 trong `src/config.py`), tải để kiểm chứng; repo này không ghi license trên các trang đã đọc, không đưa file vào Git.

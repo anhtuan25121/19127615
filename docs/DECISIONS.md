@@ -52,5 +52,12 @@
 | D48 | B1: cường độ = BT.601 luma, std population; histogram 256 bin trên mọi pixel; KDE trên 10 pixel mỗi ảnh (seed 42), bandwidth Scott | KDE trên toàn bộ pixel quá đắt; mẫu phủ mọi ảnh | Đã áp dụng (T20) |
 | D49 | pHash `hash_size=8`, ngưỡng ứng viên d≤5 (thực chất ≤4 vì khoảng cách luôn chẵn); khảo sát 2/5/8; tìm chính xác mọi cặp (chốt ngưỡng của D13) | d≤2 sót cặp trông cùng lá; d≥6 nhiều false positive, d=8 nối chuỗi | Đã áp dụng (T20) |
 | D50 | Chỉ loại ảnh trùng pixel: cùng lớp giữ 1 (ưu tiên `leaf_id` tin cậy, rồi `image_id` nhỏ nhất); khác lớp loại hết. Gần trùng chỉ gộp nhóm, kể cả khác lớp. Không xóa file | Gộp thừa không gây leakage; không tự sửa nhãn | Đã áp dụng (T20) |
-| D51 | Không dùng số `Leaf <n>` trong tên file để gộp nhóm | Ý nghĩa chưa kiểm chứng | Còn mở, quyết định ở T21 |
+| D51 | Không dùng số `Leaf <n>` trong tên file để gộp nhóm | Ý nghĩa chưa kiểm chứng | Đã kiểm tra ở T21, xem D55 và D57 |
 | D52 | Part B trên CI: notebook tự tải qua `data_loader` (giải quyết phần còn mở của D23); không đổi workflow, không dùng QUICK | Tái sản xuất từ đầu; rủi ro tải 855 MB từ Hugging Face | Đã áp dụng (T20); chưa kiểm chứng trên CI |
+| D53 | B2: split bằng `StratifiedGroupKFold(20)`, seed 42 (3 fold test, 3 val, 14 train); checksum đóng băng trong `src/image/split.py`; T22-T27 chỉ dùng `load_split()` | Giữ nhóm nguyên vẹn, tỷ lệ lớp sát; một test set duy nhất | Đã áp dụng (T21) |
+| D54 | Baseline: 32×32 BOX, /255, LogisticRegression C=1.0 (mặc định), lbfgs, max_iter 5000, class_weight None; đa số `most_frequent` | Cố định, không tinh chỉnh, chạy được trên CPU | Đã áp dụng (T21) |
+| D55 | Không dùng số `Leaf <n>` làm mã lá (đóng D51); báo cáo rủi ro còn lại | Chưa kiểm chứng được, có phản ví dụ; dấu hiệu giống ảnh không đủ chứng minh danh tính | Được thay bởi D57 (T21B) |
+| D56 | Quy tắc chọn: macro F1 validation cao nhất, bằng nhau thì ít đặc trưng hơn; test chỉ xem sau khi chốt; không sửa split | Tránh chọn theo test | Đã áp dụng (T21) |
+| D57 | Dùng số `Leaf <n>` làm khóa **phòng ngừa** khi chia tập, namespace theo tiền tố nguồn (`GH_HL`; `GHLB`+`GHLB_PS`; `GHLB2`; `GHLB2ES`), không phụ thuộc lớp; chỉ cho ảnh không có `leaf_id` tin cậy; loại `UF.GRC_BS_Lab` và tiền tố khác | Có bằng chứng gián tiếp; gộp thừa ít hại hơn bỏ sót leakage; không phải mã lá xác minh, nhãn giữ nguyên | Đã áp dụng (T21B), thay D55 |
+| D58 | Điều kiện chấp nhận cách gộp: nhóm lớn nhất ≤ 50, đủ lớp ở ba tập, lệch tỷ lệ lớp và tỷ lệ tập ≤ 1 điểm phần trăm; không dùng điểm phân loại | Quyết định tách khỏi hiệu năng | Đã áp dụng (T21B); đạt |
+| D59 | Thay split tạm của T21 (chưa commit) bằng split mới, seed và thuật toán giữ nguyên; ghi lại checksum cũ và việc test cũ đã được xem | Lo ngại leakage từ metadata | Đã áp dụng (T21B) |

@@ -77,3 +77,17 @@ IMAGE_CLASSES = [
 IMAGE_SOURCE_SIZE = (256, 256)
 IMAGE_MIN_COUNT = 5000  # instructor requirement
 RESIZE_SIZES = [32, 64, 128]  # used later by T22
+
+# Upstream leaf maps, used only to check what 'Leaf <number>' in file names means (T21).
+LEAFMAP_COMMIT = "7f7ecc7e1eaca78107e3affe7cb5abd9427e139a"
+LEAFMAP_BASE_URL = (
+    "https://raw.githubusercontent.com/spMohanty/PlantVillage-Dataset/"
+    f"{LEAFMAP_COMMIT}/leaf_grouping/filtered_leafmaps/")
+LEAFMAP_FILES = {  # file name -> (size in bytes, SHA-256) measured on 2026-12-05
+    "Tomato___Bacterial_spot.csv": (
+        73802, "b65be4fe76ff91caddbc384bf98874fc1f2ffc9ca85c252e35e72246dec5590e"),
+    "Tomato___Late_blight.csv": (
+        27190, "23b855a3eaf5b427546cda0877a6f711c6680dcf03dacc4dc398ac0cce4819c2"),
+    "Tomato___healthy.csv": (
+        25590, "e28d9b7f4713d8fa0140741ac8cd23d2d3016f34246a527fec8b90d97a7e410c"),
+}

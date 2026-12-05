@@ -1,7 +1,7 @@
 # Progress
 
 ## Trạng thái hiện tại
-T00-T04, T10-T17, T20 hoàn thành (T01 về kỹ thuật). Đã có chương A1 (EDA), A2 (imputation), A3 (stationarity), A4 (decomposition), A5 (features), A6 (anomaly), A7 (forecasting), A8 (Granger) và B1 (EDA ảnh).
+T00-T04, T10-T17, T20, T21 (gồm T21B) hoàn thành (T01 về kỹ thuật). Đã có chương A1 (EDA), A2 (imputation), A3 (stationarity), A4 (decomposition), A5 (features), A6 (anomaly), A7 (forecasting), A8 (Granger), B1 (EDA ảnh) và B2 (split, baseline).
 
 ## Nhật ký
 ### T00 - 2026-12-04
@@ -165,14 +165,45 @@ T00-T04, T10-T17, T20 hoàn thành (T01 về kỹ thuật). Đã có chương A1
 - Kiểm tra: pytest 120 passed; pip check sạch; notebook chạy trong kernel mới; `jupyter-book build book -W --keep-going` thành công (A1-A8, B1); dựng lại từ đầu vào thư mục tạm cho manifest, hash, histogram giống hệt.
 - CI: workflow không đổi; runner sạch sẽ tải khoảng 855 MB từ Hugging Face trong notebook. Chưa chạy thử trên CI.
 
+### T21 - 2026-12-05 (yêu cầu B2; split và baseline)
+*Split và số liệu trong mục này là bản tạm, chưa commit, đã được thay bởi T21B bên dưới.*
+- File: `src/image/split.py`, `src/image/baseline.py`, `tests/test_image_split.py`, `tests/test_image_baseline.py`, `book/image/b2_baseline.ipynb`; `src/config.py` thêm leaf map; B2 vào `book/_toc.yml`.
+- Artifact B1 tính lại khớp file đã lưu: 18,146 ảnh giữ lại, 9,538 nhóm, lớn nhất 8, 4 nhóm khác lớp.
+- Số `Leaf <n>` trong tên file: không có tài liệu; ở `UF.GRC_BS_Lab` là số thứ tự ảnh (0/558 cặp cùng lá có cùng số); không có tham chiếu cho `GHLB*`, `GH_HL`. **Không dùng.** Tuy vậy ảnh cùng khóa ở `GH_HL`/`GHLB2` rất giống nhau (69%/38% cặp pHash d≤16), nên rủi ro leakage là có thật: 94 ảnh val (3.45%) và 101 ảnh test (3.71%) có khóa trùng ảnh train.
+- 6,735 ảnh giữ lại (37.12%) không có nhóm lá được xác minh.
+- Split: `StratifiedGroupKFold(20, shuffle, seed 42)`, 3 fold test, 3 fold val, 14 fold train. Train/val/test = 12,699 / 2,725 / 2,722 ảnh; 6,681 / 1,430 / 1,427 nhóm; lệch tỷ lệ lớp tối đa 0.21 điểm phần trăm; mọi chỉ số chồng lấn bằng 0.
+- Manifest: `data/processed/image/split/split_manifest.csv`, SHA-256 `56ecac1b37a0233ee02e50b05fee5e50399b564735c18ae84663bc83049f591f` (ghi trong `split.py`).
+- Đặc trưng tham chiếu: 32×32 RGB (BOX), /255, 3072 số float32. LogisticRegression: C=1.0, lbfgs, tol 1e-4, max_iter 5000, class_weight None; hội tụ sau 992 vòng.
+- Đa số: val 0.2947 / 0.0455 / 0.1000; test 0.2954 / 0.0456 / 0.1000 (accuracy / macro F1 / balanced accuracy).
+- Logistic: val 0.7725 / 0.7226 / 0.7215; test 0.7528 / 0.6968 / 0.6913; train accuracy 0.9416 (overfit).
+- Lớp kém nhất Early blight (F1 0.49 val, 0.41 test); tốt nhất Yellow Leaf Curl Virus (0.91).
+- Quy trình ablation: `src/image/baseline.py` (`evaluate`, `select_by_validation`); chọn theo macro F1 validation.
+- Thời gian/bộ nhớ: bảng B1 4 s, đặc trưng 10 s, fit khoảng 40 s, notebook khoảng 1.5 phút, RAM đỉnh khoảng 0.65 GB.
+- Kiểm tra: pytest 136 passed; pip check sạch; notebook chạy trong kernel mới; `jupyter-book build book -W --keep-going` thành công; split tạo lại giống hệt.
+- CI của T20 (commit `c99f85e`) đã chạy thành công (khoảng 3 phút). CI của T21 chưa chạy.
+
+### T21B - 2026-12-05 (chốt cách gộp nhóm trước khi đóng băng split)
+- Thêm **nhóm phòng ngừa** từ số `Leaf <n>` cho namespace `GH_HL`, `GHLB` (gồm `GHLB_PS`), `GHLB2`, `GHLB2ES`; chỉ cho ảnh không có `leaf_id` tin cậy. Không dùng `UF.GRC_BS_Lab`. Đây **không** phải mã lá đã xác minh.
+- 1,565 ảnh có khóa (981 Late blight, 584 healthy), 1,061 khóa; 317 nhóm mới gộp từ 814 nhóm cũ. Nhóm: 9,538 → 9,041; lớn nhất 8 → 30 (một khóa `GHLB`, chuỗi ảnh nhiều ngày); nhóm khác lớp 4 → 6.
+- Vẫn còn 6,735 ảnh (37.12%) không có danh tính lá xác minh, trong đó 5,170 ảnh không có thông tin lá nào.
+- Khả thi theo metadata và cân bằng (không dùng điểm phân loại): nhóm lớn nhất 30 ≤ 50, đủ lớp ở ba tập, lệch tỷ lệ lớp 0.19 điểm phần trăm, lệch tỷ lệ tập 0.005 điểm phần trăm. **Đã áp dụng.**
+- Split mới: 12,703 / 2,722 / 2,721 ảnh; 6,341 / 1,357 / 1,343 nhóm; mọi chỉ số chồng lấn bằng 0 (gồm khóa tên file).
+- SHA-256 mới `e13890887b36b55c7bfa9470a34d2a7247d71f6d27b438664456a4a7c85361b3`; thay `56ecac1b37a0233ee02e50b05fee5e50399b564735c18ae84663bc83049f591f`.
+- Lý do thay: lo ngại leakage từ metadata, không phải hiệu năng. Kết quả test của split tạm **đã được xem**, nên split mới không phải holdout ngoài hoàn toàn độc lập.
+- Baseline cùng cấu hình (val; test): đa số 0.2954 / 0.0456 / 0.1000; 0.2955 / 0.0456 / 0.1000. Logistic 0.7329 / 0.6663 / 0.6580; 0.7593 / 0.7024 / 0.6942 (accuracy / macro F1 / balanced accuracy). Train accuracy 0.9436; hội tụ sau 1109 vòng.
+- Lớp kém nhất Early blight (F1 0.34 val, 0.45 test); tốt nhất Yellow Leaf Curl Virus (0.91 val).
+- Fit khoảng 38-45 s (một lần đo 178 s khi máy bận); notebook khoảng 2.5 phút.
+- Kiểm tra: pytest 140 passed; pip check sạch; B2 chạy trong kernel mới; build `-W --keep-going` sạch thành công; tạo lại split từ thư mục rỗng cho đúng checksum; dữ liệu gốc không đổi. CI chưa chạy.
+
 ## Câu hỏi bên ngoài còn mở
 1. Giảng viên có chấp nhận thư viện ngoài danh sách đề bài không (D05)?
+2. License PlantVillage: mirror khai CC0-1.0, `mohanty/PlantVillage` khai CC BY-SA 3.0; chưa được giải quyết (dự án đang áp dụng CC BY-SA 3.0).
 
 ## Việc chuyển sang task sau
 - T10 trở đi: notebook dùng dữ liệu sẽ khiến CI phải tải dữ liệu (force execution); cần quyết định trước khi đưa notebook ảnh vào `_toc.yml` (855 MB mỗi lần build).
-- T21: split theo `group_id` trong `related_groups.csv`, chỉ lấy ảnh `keep`; `Target_Spot`, `Tomato_mosaic_virus` gần như không được bảo vệ khỏi leakage.
-- T21: quyết định có dùng số `Leaf <n>` trong tên file (1577 ảnh) để gộp nhóm hay không; cần kiểm chứng trước.
-- CI: theo dõi lần build đầu có notebook ảnh (tải 855 MB).
+- T22: dùng `load_split()`; 128×128 cho ma trận train khoảng 2.5 GB float32 và Logistic Regression chậm hơn nhiều, cần đo trước (RAM, giới hạn 600 s trên CI).
+- Split đã chốt ở T21B (D57-D59); không đổi nữa trong T22-T27. Báo cáo phải nêu khóa tên file chưa được xác minh.
+- CI: kiểm tra checksum split (`e1389088...`) và thời gian fit trên Linux ở lần push đầu của T21/T21B.
 
 ## Task tiếp theo
-T21 Split và baseline ablation (B2).
+T22 Resize (B3).

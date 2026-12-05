@@ -14,3 +14,4 @@ parts:
   - caption: Part B - Image
     chapters:
       - file: image/b1_eda
+      - file: image/b2_baseline
