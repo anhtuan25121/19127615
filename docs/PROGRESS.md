@@ -1,7 +1,7 @@
 # Progress
 
 ## Trạng thái hiện tại
-T00-T04, T10-T17, T20, T21 (gồm T21B) hoàn thành (T01 về kỹ thuật). Đã có chương A1 (EDA), A2 (imputation), A3 (stationarity), A4 (decomposition), A5 (features), A6 (anomaly), A7 (forecasting), A8 (Granger), B1 (EDA ảnh) và B2 (split, baseline).
+T00-T04, T10-T17, T20, T21 (gồm T21B), T22 hoàn thành (T01 về kỹ thuật). Đã có chương A1 (EDA), A2 (imputation), A3 (stationarity), A4 (decomposition), A5 (features), A6 (anomaly), A7 (forecasting), A8 (Granger), B1 (EDA ảnh), B2 (split, baseline) và B3 (resize).
 
 ## Nhật ký
 ### T00 - 2026-12-04
@@ -195,15 +195,29 @@ T00-T04, T10-T17, T20, T21 (gồm T21B) hoàn thành (T01 về kỹ thuật). Đ
 - Fit khoảng 38-45 s (một lần đo 178 s khi máy bận); notebook khoảng 2.5 phút.
 - Kiểm tra: pytest 140 passed; pip check sạch; B2 chạy trong kernel mới; build `-W --keep-going` sạch thành công; tạo lại split từ thư mục rỗng cho đúng checksum; dữ liệu gốc không đổi. CI chưa chạy.
 
+### T22 - 2026-12-05 (yêu cầu B3; resize và ablation)
+- File: `src/image/resize.py`, `tests/test_image_resize.py`, `book/image/b3_resize.ipynb`; `src/image/baseline.py` thêm `take_rows` (view thay cho bản sao) và dung sai cho `select_by_validation`.
+- Split chính thức, SHA-256 `e13890887b36b55c7bfa9470a34d2a7247d71f6d27b438664456a4a7c85361b3`: đã kiểm tra, không đổi.
+- Chất lượng: BOX xuống s×s, BICUBIC lên 256×256, so với ảnh gốc; cả 18,146 ảnh. SSIM (skimage, cửa sổ 7×7, `data_range=255`, trung bình 3 kênh), PSNR = 10 log10(255²/MSE).
+- SSIM trung bình / trung vị / std: 32: 0.4419 / 0.4131 / 0.1897; 64: 0.5562 / 0.5330 / 0.1920; 128: 0.7190 / 0.7078 / 0.1541.
+- PSNR dB trung bình / trung vị / std: 32: 24.30 / 24.18 / 3.76; 64: 26.21 / 25.46 / 4.71; 128: 28.65 / 27.15 / 6.03. Không có giá trị vô hạn.
+- Phân loại, val (accuracy / macro F1 / balanced): R32 0.7329 / 0.6663 / 0.6580; R64 0.7241 / 0.6517 / 0.6420; R128 0.6888 / 0.6131 / 0.6016.
+- Phân loại, test (mô tả, chốt khuyến nghị trước khi tính): R32 0.7593 / 0.7024 / 0.6942; R64 0.7325 / 0.6725 / 0.6619; R128 0.6975 / 0.6366 / 0.6256.
+- R32 khớp T21B (lệch dưới 0.0001). Hội tụ: 1109 / 1842 / 596 vòng, không warning, max |gradient| ≤ 1e-4.
+- Tài nguyên (12 luồng): fit (hai lần chạy) 38-40 / 214-269 / 270-334 s; ma trận train+val 190 / 758 / 3,033 MB; đỉnh RAM 419 / 1,063 / 3,643 MB; SSIM+PSNR khoảng 106 s mỗi kích thước (8 tiến trình). Không ghi cache hay ảnh ra đĩa.
+- Khuyến nghị (theo validation): giữ 32×32; sinh viên xem lại. Pipeline tham chiếu cho T23-T27 vẫn là baseline T21B.
+- Sự cố: một lần chạy bị timeout vì máy vào Modern Standby giữa chừng; chạy lại với yêu cầu giữ máy thức thì đạt.
+- Kiểm tra: pytest 155 passed; pip check sạch; strict build sạch `-W --keep-going` thành công (tổng 1322 s, B3 971 s); A1-A8 và B1-B3 chạy được; dữ liệu gốc và checksum split không đổi. Sau build chỉ sửa một câu Markdown trong B3 (ô code giống hệt). CI chưa chạy.
+
 ## Câu hỏi bên ngoài còn mở
 1. Giảng viên có chấp nhận thư viện ngoài danh sách đề bài không (D05)?
 2. License PlantVillage: mirror khai CC0-1.0, `mohanty/PlantVillage` khai CC BY-SA 3.0; chưa được giải quyết (dự án đang áp dụng CC BY-SA 3.0).
 
 ## Việc chuyển sang task sau
 - T10 trở đi: notebook dùng dữ liệu sẽ khiến CI phải tải dữ liệu (force execution); cần quyết định trước khi đưa notebook ảnh vào `_toc.yml` (855 MB mỗi lần build).
-- T22: dùng `load_split()`; 128×128 cho ma trận train khoảng 2.5 GB float32 và Logistic Regression chậm hơn nhiều, cần đo trước (RAM, giới hạn 600 s trên CI).
+- CI: B3 có ô fit khoảng 290 s trên máy 12 luồng; runner chậm hơn có thể sát giới hạn 600 s. Cần kiểm tra ở lần push đầu của T22; nếu vượt thì cần duyệt phương án trước khi đổi.
 - Split đã chốt ở T21B (D57-D59); không đổi nữa trong T22-T27. Báo cáo phải nêu khóa tên file chưa được xác minh.
 - CI: kiểm tra checksum split (`e1389088...`) và thời gian fit trên Linux ở lần push đầu của T21/T21B.
 
 ## Task tiếp theo
-T22 Resize (B3).
+T23 Color spaces (B4).

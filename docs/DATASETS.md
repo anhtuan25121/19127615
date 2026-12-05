@@ -236,3 +236,7 @@ FULL mode báo lỗi nếu một trong 10 lớp đã duyệt không có ảnh h�
 - 6,735 ảnh (37.12%) không có danh tính lá xác minh, trong đó 5,170 ảnh không có thông tin nào; không thể bảo đảm hết leakage cùng lá.
 - `GH_HL` 170 và 173 xuất hiện ở cả Late blight và healthy (dấu hiệu nhiễu nhãn); nhãn giữ nguyên.
 - Leaf map gốc: `spMohanty/PlantVillage-Dataset` @ `7f7ecc7`, `leaf_grouping/filtered_leafmaps/` (3 file, SHA-256 trong `src/config.py`), tải để kiểm chứng; repo này không ghi license trên các trang đã đọc, không đưa file vào Git.
+
+### Resize (T22)
+- Ảnh gốc 256×256 không bị sửa; ảnh 32/64/128 được tạo trong bộ nhớ khi chạy, không lưu ra đĩa.
+- Dùng đúng split T21B (SHA-256 `e1389088...`). SSIM, PSNR đo trên cả 18,146 ảnh; chi tiết trong chương B3.

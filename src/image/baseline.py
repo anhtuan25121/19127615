@@ -87,6 +87,16 @@ def confusion(y_true, y_pred, labels=LABELS, normalize=False):
     return confusion_matrix(y_true, y_pred, labels=labels, normalize="true" if normalize else None)
 
 
+def take_rows(array, mask):
+    """array[mask]; a read-only view (no copy) when the rows are one contiguous block."""
+    index = np.flatnonzero(mask)
+    if len(index) and index[-1] - index[0] + 1 == len(index):
+        view = array[index[0]:index[-1] + 1]
+        view.flags.writeable = False  # a transform must not change X in place
+        return view
+    return array[mask]
+
+
 def evaluate(X, y, split, model=None, learn=None, extra_train=None, eval_splits=("val",)):
     """Fit on train and score the requested splits.
 
@@ -98,7 +108,7 @@ def evaluate(X, y, split, model=None, learn=None, extra_train=None, eval_splits=
     y, split = np.asarray(y), np.asarray(split)
     model = make_classifier() if model is None else model
     train = split == "train"
-    X_train, y_train = X[train], y[train]
+    X_train, y_train = take_rows(X, train), y[train]
     transform = learn(X_train) if learn else (lambda values: values)
     X_train = transform(X_train)
     if extra_train is not None:
@@ -117,7 +127,7 @@ def evaluate(X, y, split, model=None, learn=None, extra_train=None, eval_splits=
     for name in eval_splits:
         rows = split == name
         start = time.perf_counter()
-        predicted = model.predict(transform(X[rows]))
+        predicted = model.predict(transform(take_rows(X, rows)))
         result["predict_seconds"][name] = time.perf_counter() - start
         result["predictions"][name] = predicted
         result["metrics"][name] = compute_metrics(y[rows], predicted)
@@ -132,7 +142,13 @@ def comparison_table(results):
     return pd.DataFrame(rows).set_index(["experiment", "split"])
 
 
-def select_by_validation(results):
-    """Frozen rule: highest validation macro F1; ties go to fewer features."""
-    return min(results, key=lambda name: (-results[name]["metrics"]["val"]["macro_f1"],
-                                          results[name]["n_features"], name))
+def select_by_validation(results, tolerance=0.0):
+    """Frozen rule: highest validation macro F1; ties go to fewer features.
+
+    Configurations within `tolerance` of the best macro F1 count as tied.
+    """
+    best = max(r["metrics"]["val"]["macro_f1"] for r in results.values())
+    tied = [name for name, r in results.items()
+            if r["metrics"]["val"]["macro_f1"] >= best - tolerance]
+    return min(tied, key=lambda name: (results[name]["n_features"],
+                                       -results[name]["metrics"]["val"]["macro_f1"], name))
