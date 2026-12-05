@@ -17,3 +17,4 @@ parts:
       - file: image/b2_baseline
       - file: image/b3_resize
       - file: image/b4_color_spaces
+      - file: image/b5_normalization

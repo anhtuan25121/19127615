@@ -1,7 +1,7 @@
 # Progress
 
 ## Trạng thái hiện tại
-T00-T04, T10-T17, T20, T21 (gồm T21B), T22, T23 hoàn thành (T01 về kỹ thuật). Đã có chương A1 (EDA), A2 (imputation), A3 (stationarity), A4 (decomposition), A5 (features), A6 (anomaly), A7 (forecasting), A8 (Granger), B1 (EDA ảnh), B2 (split, baseline) B3 (resize) và B4 (không gian màu).
+T00-T04, T10-T17, T20, T21 (gồm T21B), T22, T23, T24 hoàn thành (T01 về kỹ thuật). Đã có chương A1 (EDA), A2 (imputation), A3 (stationarity), A4 (decomposition), A5 (features), A6 (anomaly), A7 (forecasting), A8 (Granger), B1 (EDA ảnh), B2 (split, baseline) B3 (resize) B4 (không gian màu) và B5 (chuẩn hóa).
 
 ## Nhật ký
 ### T00 - 2026-12-04
@@ -222,6 +222,23 @@ T00-T04, T10-T17, T20, T21 (gồm T21B), T22, T23 hoàn thành (T01 về kỹ th
 - Kiểm tra: pytest 171 passed; pip check sạch; B4 chạy trong kernel mới (306 s); strict build sạch `-W --keep-going` thành công (tổng 1547 s; B4 305 s, B3 982 s); 12 notebook không có output lỗi hay stderr; 13 mục TOC đủ; B2, B3 giữ nguyên số liệu. Sau build chỉ sửa một dòng Markdown ở kết luận B4 (ô code giống hệt). CI chưa chạy.
 - Giới hạn: chênh LAB - RGB nhỏ (0.79 điểm % macro F1 val), một split, không có khoảng tin cậy; kết quả phụ thuộc quy ước scaling; test đã xem từ trước; D05 và license dataset còn mở.
 
+### T24 - 2026-12-05 (yêu cầu B5 và giao thức ablation B2)
+- File: `src/image/normalization.py`, `tests/test_image_normalization.py`, `book/image/b5_normalization.ipynb`; không sửa module cũ.
+- Split SHA-256 `e13890887b36b55c7bfa9470a34d2a7247d71f6d27b438664456a4a7c85361b3`: đã kiểm tra, không đổi; 12,703 / 2,722 / 2,721.
+- N0 x/255; N1 Min-Max [0,1]; N2 Min-Max [-1,1]; N3 Z-score global; N4 Z-score theo kênh. Đầu vào uint8 RGB 32×32 BOX; thống kê chỉ từ train, ddof=0, không clip, mẫu số 0 thay bằng 1.
+- Train: min 0, max 255, mean 112.2422, std 42.8485; R/G/B mean 115.1330 / 119.0823 / 102.5111, std 42.5083 / 36.5203 / 47.0899; max kênh 255 / 254 / 253.
+- N0 và N1 giống hệt từng bit trên train; N1 dùng lại kết quả N0.
+- Phân phối train sau chuẩn hóa (min, max, mean, std): N0 0, 1, 0.4402, 0.1680; N2 -1, 1, -0.1197, 0.3361; N3 -2.6195, 3.3317, 0, 1; N4 -3.2607, 3.6943, 0, 1. Validation: N3 mean -0.0119, std 1.0060; N4 mean -0.0121, std 1.0067. Không có giá trị ngoài miền Min-Max, không có giá trị non-finite.
+- KS: 4 vị trí mỗi ảnh train, 50,812 vị trí, 152,436 giá trị, seed 42. Raw so chuẩn hóa: D 0.9980-0.9985, 20/20 bác bỏ (kể cả Holm), p dưới 2.2e-308. N0/N1: D=0, p=1. N0 so N2 / N3 / N4 (global): D 0.7322 / 0.4567 / 0.4672. N3 so N4: D global 0.0169 (R 0.0303, G 0.0847, B 0.0886).
+- Độ nhạy N3 so N4 (n = 100 / 1,000 / 10,000 / 152,436): D 0.060 / 0.029 / 0.0202 / 0.0169; p 0.989 / 0.783 / 0.0333 / 2.7e-19. Đảo phép biến đổi khôi phục mọi pixel (sai số tối đa 1.5e-5; D=0 sau làm tròn, 0.0067-0.0107 nếu không làm tròn). p-value chỉ mô tả (rời rạc, trùng giá trị, tương quan, ghép cặp).
+- Val (accuracy / macro F1 / balanced): N0=N1 0.7329 / 0.6663 / 0.6580; N2 0.7138 / 0.6425 / 0.6362; N3 0.6947 / 0.6197 / 0.6146; N4 0.6888 / 0.6067 / 0.6010.
+- Test (mô tả, chốt trước khi tính): N0=N1 0.7593 / 0.7024 / 0.6942; N2 0.7380 / 0.6771 / 0.6722; N3 0.7111 / 0.6505 / 0.6461; N4 0.7078 / 0.6466 / 0.6450.
+- N0 khớp T21B (lệch dưới 0.0001). Hội tụ 1109 / 495 / 978 / 1079 vòng (N0, N2, N3, N4), không warning. Train accuracy 0.9436 / 0.9861 / 0.9998 / 0.9998.
+- Điều chuẩn hiệu dụng so N0 (C=1 cố định): N2 4; N3 ≈ 35.4; N4 ≈ 36.0 / 48.8 / 29.3. Khác biệt kết quả không thể quy cho thông tin đầu vào.
+- Khuyến nghị (theo validation): giữ N0; pipeline tham chiếu cho T25-T27 không đổi.
+- Tài nguyên (chạy riêng): thống kê 0.16 s; transform dưới 0.3 s; KS 1.8 s; fit 37.9 / 32.9 / 34.9 / 31.0 s; ma trận float32 190 MB; đỉnh tiến trình khoảng 467 MB; B5 248 s.
+- Kiểm tra: pytest 197 passed; pip check sạch; strict build sạch `-W --keep-going` thành công (tổng 2109 s; B5 231 s, B3 1012 s, B4 428 s); 13 notebook không có output lỗi hay stderr; 14 mục TOC đủ; B2-B4 giữ nguyên số liệu; ô code B5 giống hệt bản build. CI chưa chạy.
+
 ## Câu hỏi bên ngoài còn mở
 1. Giảng viên có chấp nhận thư viện ngoài danh sách đề bài không (D05)?
 2. License PlantVillage: mirror khai CC0-1.0, `mohanty/PlantVillage` khai CC BY-SA 3.0; chưa được giải quyết (dự án đang áp dụng CC BY-SA 3.0).
@@ -230,8 +247,9 @@ T00-T04, T10-T17, T20, T21 (gồm T21B), T22, T23 hoàn thành (T01 về kỹ th
 - T10 trở đi: notebook dùng dữ liệu sẽ khiến CI phải tải dữ liệu (force execution); cần quyết định trước khi đưa notebook ảnh vào `_toc.yml` (855 MB mỗi lần build).
 - CI: B3 có ô fit khoảng 290 s trên máy 12 luồng; runner chậm hơn có thể sát giới hạn 600 s. Cần kiểm tra ở lần push đầu của T22; nếu vượt thì cần duyệt phương án trước khi đổi.
 - CI: B4 thêm khoảng 5 phút; strict build trên máy phát triển hiện khoảng 26 phút.
+- CI: sau T24 strict build trên máy phát triển mất khoảng 35 phút (thời gian từng chương dao động theo tải máy); workflow không đặt `timeout-minutes`, rủi ro chính vẫn là giới hạn 600 s mỗi ô.
 - Split đã chốt ở T21B (D57-D59); không đổi nữa trong T22-T27. Báo cáo phải nêu khóa tên file chưa được xác minh.
 - CI: kiểm tra checksum split (`e1389088...`) và thời gian fit trên Linux ở lần push đầu của T21/T21B.
 
 ## Task tiếp theo
-T24 Normalization (B5); tham chiếu là RGB 32×32 T21B.
+T25 Augmentation (B6); tham chiếu là RGB 32×32 /255 (T21B).
