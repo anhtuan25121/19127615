@@ -1,7 +1,7 @@
 # Progress
 
 ## Trạng thái hiện tại
-T00-T04, T10-T17, T20, T21 (gồm T21B), T22 hoàn thành (T01 về kỹ thuật). Đã có chương A1 (EDA), A2 (imputation), A3 (stationarity), A4 (decomposition), A5 (features), A6 (anomaly), A7 (forecasting), A8 (Granger), B1 (EDA ảnh), B2 (split, baseline) và B3 (resize).
+T00-T04, T10-T17, T20, T21 (gồm T21B), T22, T23 hoàn thành (T01 về kỹ thuật). Đã có chương A1 (EDA), A2 (imputation), A3 (stationarity), A4 (decomposition), A5 (features), A6 (anomaly), A7 (forecasting), A8 (Granger), B1 (EDA ảnh), B2 (split, baseline) B3 (resize) và B4 (không gian màu).
 
 ## Nhật ký
 ### T00 - 2026-12-04
@@ -209,6 +209,19 @@ T00-T04, T10-T17, T20, T21 (gồm T21B), T22 hoàn thành (T01 về kỹ thuật
 - Sự cố: một lần chạy bị timeout vì máy vào Modern Standby giữa chừng; chạy lại với yêu cầu giữ máy thức thì đạt.
 - Kiểm tra: pytest 155 passed; pip check sạch; strict build sạch `-W --keep-going` thành công (tổng 1322 s, B3 971 s); A1-A8 và B1-B3 chạy được; dữ liệu gốc và checksum split không đổi. Sau build chỉ sửa một câu Markdown trong B3 (ô code giống hệt). CI chưa chạy.
 
+### T23 - 2026-12-05 (yêu cầu B4 và giao thức ablation B2)
+- File: `src/image/color_spaces.py`, `tests/test_image_color_spaces.py`, `book/image/b4_color_spaces.ipynb`; không sửa `baseline.py`, `resize.py`, `split.py`.
+- Split SHA-256 `e13890887b36b55c7bfa9470a34d2a7247d71f6d27b438664456a4a7c85361b3`: đã kiểm tra, không đổi; 12,703 / 2,722 / 2,721.
+- Thứ tự: RGB 256 → BOX 32 → /255 → đổi màu → scaling cố định → trải phẳng (HWC). RGB, HSV, LAB 3072 đặc trưng; GRAY 1024. LAB: L*/100, (a*+128)/255, (b*+128)/255; sRGB, D65, 2°. Miền thực tế trên train: a* [-46.3, 28.4], b* [-37.8, 79.9]; không giá trị nào sau scaling ngoài [0,1].
+- PCA randomized k=50, seed 42, fit trên 12,703 ảnh train. Tỷ lệ tích lũy: RGB 0.7993, GRAY 0.8226, HSV 0.7458, LAB 0.7791; lệch so `covariance_eigh` ≤ 0.00009. Phần phương sai theo kênh: LAB L* 86.0%; HSV H 65.1%.
+- Phân loại, val (accuracy / macro F1 / balanced): RGB 0.7329 / 0.6663 / 0.6580; GRAY 0.4614 / 0.3511 / 0.3407; HSV 0.7157 / 0.6289 / 0.6247; LAB 0.7432 / 0.6742 / 0.6653.
+- Phân loại, test (mô tả, chốt khuyến nghị trước khi tính): RGB 0.7593 / 0.7024 / 0.6942; GRAY 0.4770 / 0.3701 / 0.3591; HSV 0.7277 / 0.6598 / 0.6565; LAB 0.7681 / 0.7120 / 0.7031.
+- RGB khớp T21B (lệch dưới 0.0001). Hội tụ: 1109 / 904 / 1513 / 2413 vòng (RGB, GRAY, HSV, LAB), không warning, max |gradient| < 1e-4.
+- Tài nguyên (chạy riêng): fit 33.8 / 11.6 / 43.5 / 80.5 s; PCA 0.2-0.4 s; ma trận train+val 190 / 63 / 190 / 190 MB; đỉnh tiến trình 276-450 MB (phân loại), 355-673 MB (PCA).
+- Kết luận (sinh viên duyệt): LAB cho B4; pipeline tham chiếu cho T24-T27 vẫn là RGB 32×32 T21B.
+- Kiểm tra: pytest 171 passed; pip check sạch; B4 chạy trong kernel mới (306 s); strict build sạch `-W --keep-going` thành công (tổng 1547 s; B4 305 s, B3 982 s); 12 notebook không có output lỗi hay stderr; 13 mục TOC đủ; B2, B3 giữ nguyên số liệu. Sau build chỉ sửa một dòng Markdown ở kết luận B4 (ô code giống hệt). CI chưa chạy.
+- Giới hạn: chênh LAB - RGB nhỏ (0.79 điểm % macro F1 val), một split, không có khoảng tin cậy; kết quả phụ thuộc quy ước scaling; test đã xem từ trước; D05 và license dataset còn mở.
+
 ## Câu hỏi bên ngoài còn mở
 1. Giảng viên có chấp nhận thư viện ngoài danh sách đề bài không (D05)?
 2. License PlantVillage: mirror khai CC0-1.0, `mohanty/PlantVillage` khai CC BY-SA 3.0; chưa được giải quyết (dự án đang áp dụng CC BY-SA 3.0).
@@ -216,8 +229,9 @@ T00-T04, T10-T17, T20, T21 (gồm T21B), T22 hoàn thành (T01 về kỹ thuật
 ## Việc chuyển sang task sau
 - T10 trở đi: notebook dùng dữ liệu sẽ khiến CI phải tải dữ liệu (force execution); cần quyết định trước khi đưa notebook ảnh vào `_toc.yml` (855 MB mỗi lần build).
 - CI: B3 có ô fit khoảng 290 s trên máy 12 luồng; runner chậm hơn có thể sát giới hạn 600 s. Cần kiểm tra ở lần push đầu của T22; nếu vượt thì cần duyệt phương án trước khi đổi.
+- CI: B4 thêm khoảng 5 phút; strict build trên máy phát triển hiện khoảng 26 phút.
 - Split đã chốt ở T21B (D57-D59); không đổi nữa trong T22-T27. Báo cáo phải nêu khóa tên file chưa được xác minh.
 - CI: kiểm tra checksum split (`e1389088...`) và thời gian fit trên Linux ở lần push đầu của T21/T21B.
 
 ## Task tiếp theo
-T23 Color spaces (B4).
+T24 Normalization (B5); tham chiếu là RGB 32×32 T21B.

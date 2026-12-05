@@ -23,7 +23,7 @@ Trạng thái: [x] xong, [ ] chưa làm. Làm theo thứ tự, mỗi lần một
 - [x] **T20 EDA (B1)** - thống kê lớp và tỷ lệ imbalance; histogram/KDE theo kênh; pHash với ngưỡng, tỷ lệ trùng, cách xử lý; boxplot theo lớp.
 - [x] **T21 Split và baseline ablation (B2)** - split sau khi dedup, nhóm near-duplicate cùng split; Logistic Regression baseline; metric cố định.
 - [x] **T22 Resize (B3)** - 32/64/128; SSIM, PSNR; SSIM curve; ablation; biện luận.
-- [ ] **T23 Color spaces (B4)** - 4 không gian; explained variance k=50 (fit trên train); ablation; thảo luận.
+- [x] **T23 Color spaces (B4)** - 4 không gian; explained variance k=50 (fit trên train); ablation; thảo luận.
 - [ ] **T24 Normalization (B5)** - 4 phương pháp; thống kê fit trên train; KS statistic và p-value; ablation.
 - [ ] **T25 Augmentation (B6)** - ≥ 5 phép biến đổi, chỉ trên train; t-SNE gốc/augment; ablation.
 - [ ] **T26 PCA (B7, nâng cao)** - scree plot; số thành phần 90/95/99%; PCA và t-SNE theo nhãn.

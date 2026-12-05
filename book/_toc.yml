@@ -16,3 +16,4 @@ parts:
       - file: image/b1_eda
       - file: image/b2_baseline
       - file: image/b3_resize
+      - file: image/b4_color_spaces

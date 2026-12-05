@@ -8,7 +8,7 @@
 - Part A: Time Series Preprocessing
 - Part B: Image Data Preprocessing
 
-Đã có phần tải và kiểm tra dữ liệu, chương [A1 - EDA](book/timeseries/a1_eda.ipynb), [A2 - Imputation](book/timeseries/a2_imputation.ipynb), [A3 - Stationarity](book/timeseries/a3_stationarity.ipynb), [A4 - Decomposition](book/timeseries/a4_decomposition.ipynb), [A5 - Features](book/timeseries/a5_features.ipynb), [A6 - Anomaly](book/timeseries/a6_anomaly.ipynb), [A7 - Forecasting](book/timeseries/a7_forecasting.ipynb) và [A8 - Granger](book/timeseries/a8_granger.ipynb); phần ảnh có [B1 - EDA ảnh](book/image/b1_eda.ipynb) và [B2 - Split và baseline](book/image/b2_baseline.ipynb), [B3 - Resize, SSIM, PSNR](book/image/b3_resize.ipynb). Các chương còn lại chưa làm.
+Đã có phần tải và kiểm tra dữ liệu, chương [A1 - EDA](book/timeseries/a1_eda.ipynb), [A2 - Imputation](book/timeseries/a2_imputation.ipynb), [A3 - Stationarity](book/timeseries/a3_stationarity.ipynb), [A4 - Decomposition](book/timeseries/a4_decomposition.ipynb), [A5 - Features](book/timeseries/a5_features.ipynb), [A6 - Anomaly](book/timeseries/a6_anomaly.ipynb), [A7 - Forecasting](book/timeseries/a7_forecasting.ipynb) và [A8 - Granger](book/timeseries/a8_granger.ipynb); phần ảnh có [B1 - EDA ảnh](book/image/b1_eda.ipynb) và [B2 - Split và baseline](book/image/b2_baseline.ipynb), [B3 - Resize, SSIM, PSNR](book/image/b3_resize.ipynb), [B4 - Không gian màu](book/image/b4_color_spaces.ipynb). Các chương còn lại chưa làm.
 
 ## Dataset
 Chi tiết, hướng dẫn tải lại và hạn chế: [docs/DATASETS.md](docs/DATASETS.md). Dữ liệu được tải bằng lệnh ở mục "Chuẩn bị dữ liệu".
@@ -66,6 +66,8 @@ Split cố định cho phần ảnh (dùng chung cho mọi thí nghiệm sau), g
 ```
 
 Chương B3 đo SSIM, PSNR trên toàn bộ ảnh và fit ba độ phân giải: mất khoảng 16 phút trên máy 12 luồng, cần khoảng 4 GB RAM trống (đỉnh 3.6 GB ở 128×128). Khi chạy lâu, tắt chế độ ngủ của máy: thời gian ngủ bị tính vào giới hạn 600 s mỗi ô.
+
+Chương B4 so sánh RGB, Grayscale, HSV, LAB (PCA 50 thành phần và Logistic Regression): mất khoảng 5 phút trên cùng máy, đỉnh bộ nhớ mỗi tiến trình khoảng 0.7 GB.
 
 Notebook B2 tải thêm 3 file leaf map (khoảng 127 KB) từ GitHub `spMohanty/PlantVillage-Dataset` ở commit cố định, chỉ để kiểm chứng tên file.
 
