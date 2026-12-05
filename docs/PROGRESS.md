@@ -1,7 +1,7 @@
 # Progress
 
 ## Trạng thái hiện tại
-T00-T04, T10-T17, T20, T21 (gồm T21B), T22, T23, T24, T25, T26, T27 hoàn thành (T01 về kỹ thuật). Đã có chương A1 (EDA), A2 (imputation), A3 (stationarity), A4 (decomposition), A5 (features), A6 (anomaly), A7 (forecasting), A8 (Granger), B1 (EDA ảnh), B2 (split, baseline) B3 (resize) B4 (không gian màu) B5 (chuẩn hóa), B6 (augmentation), B7 (PCA) và B8 (edge detection). Hotfix T26 cho lỗi CI ở B7 đã sửa cục bộ, **chờ một run GitHub Actions đạt để xác nhận**.
+T00-T04, T10-T17, T20, T21 (gồm T21B), T22, T23, T24, T25, T26, T27, T30 hoàn thành (T01 về kỹ thuật). Đã có chương A1 (EDA), A2 (imputation), A3 (stationarity), A4 (decomposition), A5 (features), A6 (anomaly), A7 (forecasting), A8 (Granger), B1 (EDA ảnh), B2 (split, baseline) B3 (resize) B4 (không gian màu) B5 (chuẩn hóa), B6 (augmentation), B7 (PCA) và B8 (edge detection). Hotfix T26 cho lỗi CI ở B7 đã sửa cục bộ, **chờ một run GitHub Actions đạt để xác nhận**.
 
 ## Nhật ký
 ### T00 - 2026-12-04
@@ -297,6 +297,13 @@ T00-T04, T10-T17, T20, T21 (gồm T21B), T22, T23, T24, T25, T26, T27 hoàn thà
 - Kiểm tra: 256 test đạt; `pip check` sạch; B7 (331 s) và B8 (551 s) chạy kernel mới trên toàn bộ dữ liệu, không lỗi; chỉ số của 13 cấu hình khớp bảng Windows ở 4 chữ số; khuyến nghị vẫn P90 và E7 (Canny C2); split checksum khớp; 7 file `data/raw` không đổi. Không chạy lại build toàn bộ.
 - **CI chưa được xác nhận đã sửa**: cần một run mới đạt. Run 19 (`4b3f6d5`, code cũ) còn đang build lúc 14:13 UTC.
 
+### T30 - 2026-12-05 (TECH5; báo cáo tổng hợp)
+- Mới: `book/report/report.md` (bảng định lượng A1-A8, B1-B8, thảo luận chéo, hạn chế, độ phủ yêu cầu); thêm vào TOC, index, README. Không đổi code thí nghiệm, không chạy lại thí nghiệm.
+- Nguồn số: nhật ký và notebook đã kiểm chứng (Windows); các trang xuất bản bởi run 17 (CI Linux) cho A2-A4, A6-A8, B2-B6. Các số Part A đã đối chiếu thì khớp.
+- **Khác biệt nền tảng ở B6**: Windows chọn M0 (M1 - M0 = +.0035), CI Linux chọn M1 (+.0066, vượt dung sai .005). Báo cáo nêu rõ, không ép; phần chữ chương B6 vẫn theo Windows.
+- Kiểm tra: build thử `-W --keep-going` trong thư mục tạm với tắt thực thi notebook (TOC, link, cú pháp). Không build toàn bộ.
+- **Chờ xác nhận**: run 20 (`8b4ef17`) đang chạy lúc 14:26 UTC; B7, B8 chưa được xác nhận trên Linux; báo cáo chưa được deploy.
+
 ## Câu hỏi bên ngoài còn mở
 1. Giảng viên có chấp nhận thư viện ngoài danh sách đề bài không (D05)?
 2. License PlantVillage: mirror khai CC0-1.0, `mohanty/PlantVillage` khai CC BY-SA 3.0; chưa được giải quyết (dự án đang áp dụng CC BY-SA 3.0).
@@ -311,4 +318,4 @@ T00-T04, T10-T17, T20, T21 (gồm T21B), T22, T23, T24, T25, T26, T27 hoàn thà
 - CI: số trong phần chữ của B2-B6 cũng đo trên Windows, trang Linux in số hơi khác; mới gắn nhãn tham chiếu ở B7/B8, báo cáo T30 cần nêu rõ.
 
 ## Task tiếp theo
-T30 trở đi (tổng hợp và nộp bài); chưa bắt đầu.
+T31-T33; chưa bắt đầu. Trước đó: xác nhận run CI và deploy.

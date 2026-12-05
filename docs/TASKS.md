@@ -30,7 +30,7 @@ Trạng thái: [x] xong, [ ] chưa làm. Làm theo thứ tự, mỗi lần một
 - [x] **T27 Edges (B8, nâng cao)** - 3 detector × ≥ 2 cấu hình; edge density theo lớp; ANOVA, kiểm tra giả định; ablation.
 
 ## Hoàn thiện
-- [ ] **T30 Report** - `book/report/report.md`: so sánh định lượng, thảo luận, hạn chế cho cả hai phần; số liệu khớp notebook.
+- [x] **T30 Report** - `book/report/report.md`: so sánh định lượng, thảo luận, hạn chế cho cả hai phần; số liệu khớp notebook.
 - [ ] **T31 Reproducibility** - môi trường sạch, chạy toàn bộ và build book không lỗi; versions pin đầy đủ; README hoàn chỉnh.
 - [ ] **T32 Publish và nộp** - link GitHub Pages mở được ở chế độ ẩn danh; nộp trên Moodle.
 - [ ] **T33 Oral defense** - câu hỏi và trả lời cho từng kỹ thuật.

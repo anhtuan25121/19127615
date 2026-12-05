@@ -141,3 +141,7 @@ HTML sinh ra không được commit.
 - Repository: https://github.com/anhtuan25121/19127615
 - GitHub Pages: https://anhtuan25121.github.io/19127615/
 - Đề bài: https://hcmus-cs-ta.github.io/lab-book/data-mining/projects/preprocessing/
+
+## Báo cáo tổng hợp
+
+`book/report/report.md` (mục Report của book): bảng so sánh, thảo luận, hạn chế và độ phủ yêu cầu.
