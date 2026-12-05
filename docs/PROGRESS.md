@@ -1,7 +1,7 @@
 # Progress
 
 ## Trạng thái hiện tại
-T00-T04, T10-T17, T20, T21 (gồm T21B), T22, T23, T24 hoàn thành (T01 về kỹ thuật). Đã có chương A1 (EDA), A2 (imputation), A3 (stationarity), A4 (decomposition), A5 (features), A6 (anomaly), A7 (forecasting), A8 (Granger), B1 (EDA ảnh), B2 (split, baseline) B3 (resize) B4 (không gian màu) và B5 (chuẩn hóa).
+T00-T04, T10-T17, T20, T21 (gồm T21B), T22, T23, T24, T25 hoàn thành (T01 về kỹ thuật). Đã có chương A1 (EDA), A2 (imputation), A3 (stationarity), A4 (decomposition), A5 (features), A6 (anomaly), A7 (forecasting), A8 (Granger), B1 (EDA ảnh), B2 (split, baseline) B3 (resize) B4 (không gian màu) B5 (chuẩn hóa) và B6 (augmentation).
 
 ## Nhật ký
 ### T00 - 2026-12-04
@@ -239,6 +239,23 @@ T00-T04, T10-T17, T20, T21 (gồm T21B), T22, T23, T24 hoàn thành (T01 về k�
 - Tài nguyên (chạy riêng): thống kê 0.16 s; transform dưới 0.3 s; KS 1.8 s; fit 37.9 / 32.9 / 34.9 / 31.0 s; ma trận float32 190 MB; đỉnh tiến trình khoảng 467 MB; B5 248 s.
 - Kiểm tra: pytest 197 passed; pip check sạch; strict build sạch `-W --keep-going` thành công (tổng 2109 s; B5 231 s, B3 1012 s, B4 428 s); 13 notebook không có output lỗi hay stderr; 14 mục TOC đủ; B2-B4 giữ nguyên số liệu; ô code B5 giống hệt bản build. CI chưa chạy.
 
+### T25 - 2026-12-05 (yêu cầu B6 và giao thức ablation B2)
+- File: `src/image/augmentation.py`, `tests/test_image_augmentation.py`, `book/image/b6_augmentation.ipynb`; không sửa module cũ.
+- Split SHA-256 `e13890887b36b55c7bfa9470a34d2a7247d71f6d27b438664456a4a7c85361b3`: đã kiểm tra, không đổi; 12,703 / 2,722 / 2,721.
+- Sáu họ: lật ngang, lật dọc, xoay ±5-15° (đệm reflect, bilinear), crop 85-95% rồi resize bilinear, nhiễu Gaussian σ 3-8, sáng và tương phản 1±0.05-0.15. Augment ở 256×256, sau đó BOX 32 và /255.
+- Seed từ SHA-256 của (42, mục đích, image_id). 12,703 ảnh augment (một mỗi ảnh train): hflip 2,118, năm họ còn lại 2,117; 0 nguồn ngoài train; tổng train 25,406. Không ghi ảnh ra đĩa.
+- Phân phối lớp: mỗi lớp gấp đôi, tỷ lệ không đổi; tỷ số lớn nhất / nhỏ nhất 14.419 trước và sau.
+- RMSE trung vị tại 32×32 (mức uint8): vflip 41.5, hflip 38.2, crop 24.8, rotate 20.3, sáng - tương phản 12.4, noise 0.79 (5.4 tại 256). Nhiễu gần như mất sau BOX.
+- t-SNE: 1,000 + 1,000 điểm; PCA 50 fit trên 12,703 ảnh train gốc (0.7993); perplexity 30, init pca, seed 42; KL 1.3752, 999 vòng, trustworthiness 0.938. Tỷ lệ láng giềng thuộc nửa còn lại: 0.487 (gốc), 0.490 (augment); vflip 0.405.
+- Láng giềng trong PCA 50: purity 0.632 (gốc) và 0.558 (augment), ngẫu nhiên 0.150; vflip 0.622 → 0.397. Bản augment gần nguồn hơn mọi ảnh gốc khác: noise 100%, rotate 96%, sáng - tương phản 83%, crop 69%, hflip 7%, vflip 2%.
+- Val (accuracy / macro F1 / balanced): M0 0.7329 / 0.6663 / 0.6580; M1 0.7359 / 0.6698 / 0.6644; Mdup 0.7245 / 0.6547 / 0.6458.
+- Test (mô tả, chốt trước khi tính): M0 0.7593 / 0.7024 / 0.6942; M1 0.7530 / 0.6993 / 0.6940; Mdup 0.7468 / 0.6890 / 0.6809.
+- M0 khớp T21B (lệch dưới 0.0001). Hội tụ 1109 / 1138 / 1002 vòng, không warning. Train accuracy 0.944 / 0.896 (gốc 0.914, augment 0.879) / 0.967.
+- Mdup tương đương M0 với C=2 (mục tiêu của scikit-learn 1.9.1 là mean loss + ||W||²/(2Cn)); M1 - Mdup = +1.50 điểm % macro F1 val, +1.03 test.
+- Khuyến nghị (theo validation, quy tắc hòa 0.005): M0, không augment; pipeline tham chiếu không đổi.
+- Tài nguyên (chạy riêng): tạo cặp ảnh 89 s (augment 19 s); PCA 0.5 s; t-SNE 3.1 s; fit 43 / 95 / 69 s; ma trận train+val 190 / 346 / 346 MB; đỉnh tiến trình fit 422 / 617 / 595 MB, notebook 1.0 GB; B6 399 s.
+- Kiểm tra: pytest 220 passed; pip check sạch; strict build sạch `-W --keep-going` thành công (tổng 2139 s; B6 318 s, B3 1009 s); 14 notebook không có output lỗi hay stderr; 15 mục TOC đủ; B2-B5 giữ nguyên số liệu; số B6 trong bản build trùng lần chạy riêng. CI chưa chạy.
+
 ## Câu hỏi bên ngoài còn mở
 1. Giảng viên có chấp nhận thư viện ngoài danh sách đề bài không (D05)?
 2. License PlantVillage: mirror khai CC0-1.0, `mohanty/PlantVillage` khai CC BY-SA 3.0; chưa được giải quyết (dự án đang áp dụng CC BY-SA 3.0).
@@ -252,4 +269,4 @@ T00-T04, T10-T17, T20, T21 (gồm T21B), T22, T23, T24 hoàn thành (T01 về k�
 - CI: kiểm tra checksum split (`e1389088...`) và thời gian fit trên Linux ở lần push đầu của T21/T21B.
 
 ## Task tiếp theo
-T25 Augmentation (B6); tham chiếu là RGB 32×32 /255 (T21B).
+T26 PCA (B7, nâng cao); tham chiếu là RGB 32×32 /255 (T21B).
