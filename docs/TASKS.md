@@ -26,7 +26,7 @@ Trạng thái: [x] xong, [ ] chưa làm. Làm theo thứ tự, mỗi lần một
 - [x] **T23 Color spaces (B4)** - 4 không gian; explained variance k=50 (fit trên train); ablation; thảo luận.
 - [x] **T24 Normalization (B5)** - 4 phương pháp; thống kê fit trên train; KS statistic và p-value; ablation.
 - [x] **T25 Augmentation (B6)** - ≥ 5 phép biến đổi, chỉ trên train; t-SNE gốc/augment; ablation.
-- [ ] **T26 PCA (B7, nâng cao)** - scree plot; số thành phần 90/95/99%; PCA và t-SNE theo nhãn.
+- [x] **T26 PCA (B7, nâng cao)** - scree plot; số thành phần 90/95/99%; PCA và t-SNE theo nhãn.
 - [ ] **T27 Edges (B8, nâng cao)** - 3 detector × ≥ 2 cấu hình; edge density theo lớp; ANOVA, kiểm tra giả định; ablation.
 
 ## Hoàn thiện

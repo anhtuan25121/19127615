@@ -1,7 +1,7 @@
 # Progress
 
 ## Trạng thái hiện tại
-T00-T04, T10-T17, T20, T21 (gồm T21B), T22, T23, T24, T25 hoàn thành (T01 về kỹ thuật). Đã có chương A1 (EDA), A2 (imputation), A3 (stationarity), A4 (decomposition), A5 (features), A6 (anomaly), A7 (forecasting), A8 (Granger), B1 (EDA ảnh), B2 (split, baseline) B3 (resize) B4 (không gian màu) B5 (chuẩn hóa) và B6 (augmentation).
+T00-T04, T10-T17, T20, T21 (gồm T21B), T22, T23, T24, T25, T26 hoàn thành (T01 về kỹ thuật). Đã có chương A1 (EDA), A2 (imputation), A3 (stationarity), A4 (decomposition), A5 (features), A6 (anomaly), A7 (forecasting), A8 (Granger), B1 (EDA ảnh), B2 (split, baseline) B3 (resize) B4 (không gian màu) B5 (chuẩn hóa), B6 (augmentation) và B7 (PCA).
 
 ## Nhật ký
 ### T00 - 2026-12-04
@@ -256,6 +256,21 @@ T00-T04, T10-T17, T20, T21 (gồm T21B), T22, T23, T24, T25 hoàn thành (T01 v�
 - Tài nguyên (chạy riêng): tạo cặp ảnh 89 s (augment 19 s); PCA 0.5 s; t-SNE 3.1 s; fit 43 / 95 / 69 s; ma trận train+val 190 / 346 / 346 MB; đỉnh tiến trình fit 422 / 617 / 595 MB, notebook 1.0 GB; B6 399 s.
 - Kiểm tra: pytest 220 passed; pip check sạch; strict build sạch `-W --keep-going` thành công (tổng 2139 s; B6 318 s, B3 1009 s); 14 notebook không có output lỗi hay stderr; 15 mục TOC đủ; B2-B5 giữ nguyên số liệu; số B6 trong bản build trùng lần chạy riêng. CI chưa chạy.
 
+### T26 - 2026-12-05
+- Mới: `src/image/pca.py`, `tests/test_image_pca.py`, `book/image/b7_pca.ipynb`; B7 thêm vào TOC, README, index. Không sửa module cũ. Quyết định D74-D77. Yêu cầu B7 và ablation theo giao thức B2.
+- Split checksum khớp; PCA đầy đủ (3072 thành phần, covariance_eigh, float64, không whitening) fit trên 12,703 ảnh train; chiếu đủ 18,146 ảnh.
+- Phổ: không có eigenvalue âm (nhỏ nhất 2.5e-7), hạng số học 3072; CEVR k=50 = 0.799310 (T23: 0.799257). k90=160, k95=349, k99=928 (giảm 94.8%, 88.6%, 69.8%).
+- Tái dựng train, RMSE mức uint8 tại k=2/10/50/160/349/928: 31.4 / 23.0 / 16.7 / 11.8 / 8.3 / 3.7.
+- t-SNE 2,000 ảnh train: KL 1.631, 999 vòng; trustworthiness 0.950 (PCA 2D: 0.778). Purity k=10: PCA 2D 0.237, pixel 0.473, t-SNE 0.499, PCA 50D 0.516, ngẫu nhiên 0.149.
+- Validation acc / macro F1 / balanced: P0 .7329/.6663/.6580; P50 .6686/.5902/.5875; P90 .7403/.6754/.6715; P95 .7428/.6756/.6714; P99 .7373/.6719/.6653.
+- Test (mô tả): P0 .7593/.7024/.6942; P50 .6806/.5986/.5939; P90 .7453/.6918/.6827; P95 .7596/.7081/.7011; P99 .7552/.6970/.6870.
+- Khuyến nghị trong B7: P90 (chốt theo validation, sinh viên đã chấp thuận). Tham chiếu T27 vẫn là RGB 32×32 /255, không PCA, không augment.
+- Thăm dò: 146 ảnh góc gần đen đều là Late blight (5.0% / 8.1% / 20.0% số Late blight ở train / val / test); ảnh hưởng lên chỉ số chưa đo.
+- Thời gian (bản build): fit P0 67.7 s, P90 1.9 s (nhanh 36 lần); toàn pipeline 83.9 s so với 23.1 s (nhanh 3.6 lần). Đỉnh bộ nhớ notebook 1.2 GB, mỗi tiến trình fit 0.43-0.55 GB. Cả năm cấu hình hội tụ, không warning.
+- Kiểm tra: 233 test đạt; `pip check` sạch; B7 chạy kernel mới (251 s); strict build thành công, 3434 s (B7 301 s, B3 1118 s, B4 587 s, B6 591 s), 15 notebook không lỗi/stderr, 16 mục TOC đủ; B2-B6 chỉ khác thời gian, bộ nhớ; B7 khớp lần chạy kernel mới; raw và split không đổi.
+- Lần build đầu bị dừng (`[killed]`) khi phiên làm việc kết thúc, không phải lỗi notebook; đã chạy lại từ đầu.
+- Còn mở: CI chưa chạy (build cục bộ khoảng 57 phút ở lần này, dao động theo máy); D05; license dataset.
+
 ## Câu hỏi bên ngoài còn mở
 1. Giảng viên có chấp nhận thư viện ngoài danh sách đề bài không (D05)?
 2. License PlantVillage: mirror khai CC0-1.0, `mohanty/PlantVillage` khai CC BY-SA 3.0; chưa được giải quyết (dự án đang áp dụng CC BY-SA 3.0).
@@ -269,4 +284,4 @@ T00-T04, T10-T17, T20, T21 (gồm T21B), T22, T23, T24, T25 hoàn thành (T01 v�
 - CI: kiểm tra checksum split (`e1389088...`) và thời gian fit trên Linux ở lần push đầu của T21/T21B.
 
 ## Task tiếp theo
-T26 PCA (B7, nâng cao); tham chiếu là RGB 32×32 /255 (T21B).
+T27 Edges (B8, nâng cao); tham chiếu là RGB 32×32 /255, không PCA, không augment (D77).
