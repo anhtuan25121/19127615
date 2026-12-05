@@ -33,6 +33,12 @@ CLASSIFIER_PARAMS = {
     "fit_intercept": True,
     "random_state": config.SEED,  # not used by lbfgs, set for the record
 }
+METRIC_NAMES = ("accuracy", "macro_f1", "balanced_accuracy")
+# Largest absolute difference accepted when the baseline is refitted on another
+# machine. An empirical engineering tolerance, set above the largest difference
+# observed between Windows and the Linux CI runner (0.0030). It is not a
+# statistical equivalence threshold.
+REPRODUCTION_TOLERANCE = 0.005
 
 
 # ---------------------------------------------------------------- features
@@ -85,6 +91,23 @@ def per_class(y_true, y_pred, labels=LABELS):
 def confusion(y_true, y_pred, labels=LABELS, normalize=False):
     """Rows = true class, columns = predicted class. normalize: each row sums to 1."""
     return confusion_matrix(y_true, y_pred, labels=labels, normalize="true" if normalize else None)
+
+
+def check_reproduction(measured, reference, tolerance=REPRODUCTION_TOLERANCE):
+    """Differences measured - reference, both ordered as METRIC_NAMES.
+
+    A refit of the same pipeline on another machine need not give identical
+    predictions: lbfgs stops at `tol`, and its path depends on floating-point
+    rounding. Raises ValueError if a difference exceeds the tolerance or is NaN.
+    """
+    measured = np.asarray(measured, dtype=np.float64)
+    reference = np.asarray(reference, dtype=np.float64)
+    if measured.shape != (len(METRIC_NAMES),) or reference.shape != measured.shape:
+        raise ValueError(f"expected the {len(METRIC_NAMES)} values of {METRIC_NAMES}")
+    differences = {name: float(value) for name, value in zip(METRIC_NAMES, measured - reference)}
+    if not all(abs(value) <= tolerance for value in differences.values()):
+        raise ValueError(f"baseline not reproduced within {tolerance}: measured - reference = {differences}")
+    return differences
 
 
 def take_rows(array, mask):

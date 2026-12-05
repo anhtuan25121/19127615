@@ -1,7 +1,7 @@
 # Progress
 
 ## Trạng thái hiện tại
-T00-T04, T10-T17, T20, T21 (gồm T21B), T22, T23, T24, T25, T26, T27 hoàn thành (T01 về kỹ thuật). Đã có chương A1 (EDA), A2 (imputation), A3 (stationarity), A4 (decomposition), A5 (features), A6 (anomaly), A7 (forecasting), A8 (Granger), B1 (EDA ảnh), B2 (split, baseline) B3 (resize) B4 (không gian màu) B5 (chuẩn hóa), B6 (augmentation), B7 (PCA) và B8 (edge detection).
+T00-T04, T10-T17, T20, T21 (gồm T21B), T22, T23, T24, T25, T26, T27 hoàn thành (T01 về kỹ thuật). Đã có chương A1 (EDA), A2 (imputation), A3 (stationarity), A4 (decomposition), A5 (features), A6 (anomaly), A7 (forecasting), A8 (Granger), B1 (EDA ảnh), B2 (split, baseline) B3 (resize) B4 (không gian màu) B5 (chuẩn hóa), B6 (augmentation), B7 (PCA) và B8 (edge detection). Hotfix T26 cho lỗi CI ở B7 đã sửa cục bộ, **chờ một run GitHub Actions đạt để xác nhận**.
 
 ## Nhật ký
 ### T00 - 2026-12-04
@@ -288,6 +288,15 @@ T00-T04, T10-T17, T20, T21 (gồm T21B), T22, T23, T24, T25, T26, T27 hoàn thà
 - Mọi kỹ thuật thực nghiệm của Part A (A1-A8) và Part B (B1-B8) đã được cài đặt. T30-T33 chưa làm.
 - Còn mở: CI chưa chạy (build cục bộ khoảng 59 phút); D05; license dataset.
 
+### Hotfix T26 - 2026-12-05 (lỗi B7 trên GitHub Actions, run 18)
+- Run 18 (`67dac60`) trượt ở bước "Build book": chỉ B7 báo `CellExecutionError`. **Chưa khôi phục được traceback gốc**: run không có artifact, tải log cần quyền admin, máy không có `gh`.
+- Lỗi đã chứng minh: B7 (và B8) so baseline bằng `atol=1e-3`. Trên CI Linux cùng phép fit cho validation .7307/.6633/.6552 (924 vòng) so với .7329/.6663/.6580 (1109 vòng) trên Windows, lệch tới .0030 (đọc từ các trang B2-B6 đã xuất bản, build ở run 17); các assert đó chắc chắn trượt nếu chạy tới.
+- **Chưa xác nhận** đây là lỗi đã dừng run 18: thời gian còn lại cho B7 (ước lượng từ tổng thời gian bước build) sát mức cần để chạy tới ô đó, không đủ để kết luận. Chưa có môi trường Linux để tái hiện (không có WSL distro/Docker).
+- Sửa: `bl.check_reproduction` + `REPRODUCTION_TOLERANCE = 0.005` (D82) ở B7 và B8; nhãn "kết quả tham chiếu trên Windows" trong B7/B8; 3 test hồi quy dùng số Linux đã đo. Không đổi tham số classifier, split, dữ liệu hay phương pháp.
+- Workflow: khi build lỗi thì in `reports/**/*.err.log` và upload riêng các file đó (artifact `notebook-error-reports`, 14 ngày). Giữ `-W --keep-going`, không `continue-on-error`; build lỗi thì không deploy.
+- Kiểm tra: 256 test đạt; `pip check` sạch; B7 (331 s) và B8 (551 s) chạy kernel mới trên toàn bộ dữ liệu, không lỗi; chỉ số của 13 cấu hình khớp bảng Windows ở 4 chữ số; khuyến nghị vẫn P90 và E7 (Canny C2); split checksum khớp; 7 file `data/raw` không đổi. Không chạy lại build toàn bộ.
+- **CI chưa được xác nhận đã sửa**: cần một run mới đạt. Run 19 (`4b3f6d5`, code cũ) còn đang build lúc 14:13 UTC.
+
 ## Câu hỏi bên ngoài còn mở
 1. Giảng viên có chấp nhận thư viện ngoài danh sách đề bài không (D05)?
 2. License PlantVillage: mirror khai CC0-1.0, `mohanty/PlantVillage` khai CC BY-SA 3.0; chưa được giải quyết (dự án đang áp dụng CC BY-SA 3.0).
@@ -299,6 +308,7 @@ T00-T04, T10-T17, T20, T21 (gồm T21B), T22, T23, T24, T25, T26, T27 hoàn thà
 - CI: sau T24 strict build trên máy phát triển mất khoảng 35 phút (thời gian từng chương dao động theo tải máy); workflow không đặt `timeout-minutes`, rủi ro chính vẫn là giới hạn 600 s mỗi ô.
 - Split đã chốt ở T21B (D57-D59); không đổi nữa trong T22-T27. Báo cáo phải nêu khóa tên file chưa được xác minh.
 - CI: kiểm tra checksum split (`e1389088...`) và thời gian fit trên Linux ở lần push đầu của T21/T21B.
+- CI: số trong phần chữ của B2-B6 cũng đo trên Windows, trang Linux in số hơi khác; mới gắn nhãn tham chiếu ở B7/B8, báo cáo T30 cần nêu rõ.
 
 ## Task tiếp theo
 T30 trở đi (tổng hợp và nộp bài); chưa bắt đầu.

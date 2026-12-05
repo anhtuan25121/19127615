@@ -107,3 +107,34 @@ def test_selection_rule_uses_validation_only():
 
     results = {"a": result(0.7, 0.9, 10), "b": result(0.8, 0.1, 20), "c": result(0.8, 0.2, 5)}
     assert bl.select_by_validation(results) == "c"
+
+
+# T21B baseline on the development machine (Windows) and the values the same fit
+# printed on the Linux CI runner (published pages, run 17): accuracy, macro F1,
+# balanced accuracy. The exact comparison with atol=1e-3 failed on validation.
+WINDOWS = {"val": (0.7329, 0.6663, 0.6580), "test": (0.7593, 0.7024, 0.6942)}
+LINUX = {"val": (0.7307, 0.6633, 0.6552), "test": (0.7596, 0.7030, 0.6944)}
+
+
+@pytest.mark.parametrize("part", ["val", "test"])
+def test_reproduction_accepts_the_measured_linux_values(part):
+    differences = bl.check_reproduction(LINUX[part], WINDOWS[part])
+    assert list(differences) == list(bl.METRIC_NAMES)
+    np.testing.assert_allclose(list(differences.values()), np.subtract(LINUX[part], WINDOWS[part]))
+    assert max(abs(v) for v in differences.values()) <= 0.003 + 1e-12
+
+
+def test_reproduction_rejects_real_differences():
+    reference = np.array(WINDOWS["val"])
+    for position in range(3):
+        for sign in (-1, 1):
+            shifted = reference.copy()
+            shifted[position] += sign * 0.0051
+            with pytest.raises(ValueError, match="not reproduced"):
+                bl.check_reproduction(shifted, reference)
+    for measured in [(0.6686, 0.5902, 0.5875),    # another representation (PCA, k=50)
+                     (np.nan, 0.6663, 0.6580)]:
+        with pytest.raises(ValueError, match="not reproduced"):
+            bl.check_reproduction(measured, reference)
+    with pytest.raises(ValueError, match="expected"):
+        bl.check_reproduction((0.7329, 0.6663), reference)

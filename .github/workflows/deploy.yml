@@ -42,6 +42,31 @@ jobs:
       - name: Build book
         run: jupyter-book build book -W --keep-going
 
+      # Diagnostics only. These two steps run when an earlier step failed; they do
+      # not change the job result, so no Pages artifact is uploaded or deployed.
+      - name: Show notebook error reports
+        if: failure()
+        run: |
+          shopt -s nullglob globstar
+          reports=(book/_build/html/reports/**/*.err.log)
+          if [ ${#reports[@]} -eq 0 ]; then
+            echo "No notebook error report was written."
+          fi
+          for report in "${reports[@]}"; do
+            echo "::group::$report"
+            cat "$report"
+            echo "::endgroup::"
+          done
+
+      - name: Upload notebook error reports
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: notebook-error-reports
+          path: book/_build/html/reports/**/*.err.log
+          if-no-files-found: ignore
+          retention-days: 14
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5
         with:
