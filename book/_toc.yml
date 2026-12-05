@@ -20,3 +20,4 @@ parts:
       - file: image/b5_normalization
       - file: image/b6_augmentation
       - file: image/b7_pca
+      - file: image/b8_edges

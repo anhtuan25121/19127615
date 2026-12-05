@@ -8,7 +8,7 @@
 - Part A: Time Series Preprocessing
 - Part B: Image Data Preprocessing
 
-Đã có phần tải và kiểm tra dữ liệu, chương [A1 - EDA](book/timeseries/a1_eda.ipynb), [A2 - Imputation](book/timeseries/a2_imputation.ipynb), [A3 - Stationarity](book/timeseries/a3_stationarity.ipynb), [A4 - Decomposition](book/timeseries/a4_decomposition.ipynb), [A5 - Features](book/timeseries/a5_features.ipynb), [A6 - Anomaly](book/timeseries/a6_anomaly.ipynb), [A7 - Forecasting](book/timeseries/a7_forecasting.ipynb) và [A8 - Granger](book/timeseries/a8_granger.ipynb); phần ảnh có [B1 - EDA ảnh](book/image/b1_eda.ipynb) và [B2 - Split và baseline](book/image/b2_baseline.ipynb), [B3 - Resize, SSIM, PSNR](book/image/b3_resize.ipynb), [B4 - Không gian màu](book/image/b4_color_spaces.ipynb), [B5 - Chuẩn hóa, KS test](book/image/b5_normalization.ipynb), [B6 - Augmentation, t-SNE](book/image/b6_augmentation.ipynb), [B7 - PCA, t-SNE](book/image/b7_pca.ipynb). Các chương còn lại chưa làm.
+Đã có phần tải và kiểm tra dữ liệu, chương [A1 - EDA](book/timeseries/a1_eda.ipynb), [A2 - Imputation](book/timeseries/a2_imputation.ipynb), [A3 - Stationarity](book/timeseries/a3_stationarity.ipynb), [A4 - Decomposition](book/timeseries/a4_decomposition.ipynb), [A5 - Features](book/timeseries/a5_features.ipynb), [A6 - Anomaly](book/timeseries/a6_anomaly.ipynb), [A7 - Forecasting](book/timeseries/a7_forecasting.ipynb) và [A8 - Granger](book/timeseries/a8_granger.ipynb); phần ảnh có [B1 - EDA ảnh](book/image/b1_eda.ipynb) và [B2 - Split và baseline](book/image/b2_baseline.ipynb), [B3 - Resize, SSIM, PSNR](book/image/b3_resize.ipynb), [B4 - Không gian màu](book/image/b4_color_spaces.ipynb), [B5 - Chuẩn hóa, KS test](book/image/b5_normalization.ipynb), [B6 - Augmentation, t-SNE](book/image/b6_augmentation.ipynb), [B7 - PCA, t-SNE](book/image/b7_pca.ipynb), [B8 - Edge detection, ANOVA](book/image/b8_edges.ipynb). Các chương kỹ thuật A1-A8 và B1-B8 đã có; chương tổng hợp và nộp bài (từ T30) chưa làm.
 
 ## Dataset
 Chi tiết, hướng dẫn tải lại và hạn chế: [docs/DATASETS.md](docs/DATASETS.md). Dữ liệu được tải bằng lệnh ở mục "Chuẩn bị dữ liệu".
@@ -74,6 +74,8 @@ Chương B5 so sánh bốn cách chuẩn hóa (kiểm định KS và Logistic Re
 Chương B6 tạo một ảnh augment cho mỗi ảnh train (trong bộ nhớ, không ghi ra đĩa), chạy t-SNE và ba cấu hình Logistic Regression: mất khoảng 7 phút trên cùng máy, đỉnh bộ nhớ khoảng 1 GB cho notebook và 0.6 GB cho mỗi tiến trình fit.
 
 Chương B7 fit PCA đầy đủ (3072 thành phần) trên toàn bộ ảnh train, chạy t-SNE và năm cấu hình Logistic Regression: mất khoảng 4-5 phút trên cùng máy, đỉnh bộ nhớ khoảng 1.2 GB cho notebook và 0.6 GB cho mỗi tiến trình fit.
+
+Chương B8 trích cạnh (Sobel, Prewitt, Canny) trên toàn bộ ảnh bằng tối đa 8 tiến trình, chạy ANOVA và tám cấu hình Logistic Regression: mất khoảng 6 phút trên cùng máy, đỉnh bộ nhớ khoảng 0.6-0.7 GB cho notebook và 0.65 GB cho tiến trình fit lớn nhất.
 
 Notebook B2 tải thêm 3 file leaf map (khoảng 127 KB) từ GitHub `spMohanty/PlantVillage-Dataset` ở commit cố định, chỉ để kiểm chứng tên file.
 

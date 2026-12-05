@@ -1,7 +1,7 @@
 # Progress
 
 ## Trạng thái hiện tại
-T00-T04, T10-T17, T20, T21 (gồm T21B), T22, T23, T24, T25, T26 hoàn thành (T01 về kỹ thuật). Đã có chương A1 (EDA), A2 (imputation), A3 (stationarity), A4 (decomposition), A5 (features), A6 (anomaly), A7 (forecasting), A8 (Granger), B1 (EDA ảnh), B2 (split, baseline) B3 (resize) B4 (không gian màu) B5 (chuẩn hóa), B6 (augmentation) và B7 (PCA).
+T00-T04, T10-T17, T20, T21 (gồm T21B), T22, T23, T24, T25, T26, T27 hoàn thành (T01 về kỹ thuật). Đã có chương A1 (EDA), A2 (imputation), A3 (stationarity), A4 (decomposition), A5 (features), A6 (anomaly), A7 (forecasting), A8 (Granger), B1 (EDA ảnh), B2 (split, baseline) B3 (resize) B4 (không gian màu) B5 (chuẩn hóa), B6 (augmentation), B7 (PCA) và B8 (edge detection).
 
 ## Nhật ký
 ### T00 - 2026-12-04
@@ -271,6 +271,23 @@ T00-T04, T10-T17, T20, T21 (gồm T21B), T22, T23, T24, T25, T26 hoàn thành (T
 - Lần build đầu bị dừng (`[killed]`) khi phiên làm việc kết thúc, không phải lỗi notebook; đã chạy lại từ đầu.
 - Còn mở: CI chưa chạy (build cục bộ khoảng 57 phút ở lần này, dao động theo máy); D05; license dataset.
 
+### T27 - 2026-12-05 (yêu cầu B8 và giao thức ablation B2)
+- Mới: `src/image/edges.py`, `tests/test_image_edges.py`, `book/image/b8_edges.ipynb`; B8 thêm vào TOC, README, index. Không sửa module cũ. Quyết định D78-D81.
+- Split checksum khớp; xử lý đủ 18,146 ảnh. rgb2gray ở 256×256; occupancy 32×32 = tỷ lệ pixel cạnh mỗi khối 8×8 (khớp tuyệt đối với edge density).
+- Cấu hình: S1/S2/P1/P2 ngưỡng quantile train .85/.95 = 0.086832/0.142350/0.083309/0.136865; C1 σ=1, C2 σ=2, ngưỡng 0.1/0.2.
+- Density trung bình train S1/S2/P1/P2/C1/C2: .1500/.0498/.1498/.0500/.1514/.0437.
+- ANOVA (df 9, 12693) F: 1041/1010/1015/989/826/313; p và p Holm < 2.2e-308. η²: .425/.417/.418/.412/.369/.182; ω²: .424/.417/.418/.412/.369/.181.
+- Giả định bị vi phạm: ICC(1) trong nhóm .85-.92; Brown-Forsythe bác bỏ, tỷ số phương sai 12.5-169; phần dư S/P không chuẩn. Welch, Kruskal-Wallis, một ảnh mỗi (nhóm, lớp) (6,347 ảnh; η² .23-.47) cùng kết luận bác bỏ.
+- Nền đen: 66 ảnh Late blight train có density thấp hơn rõ; bỏ chúng gần như không đổi ANOVA. Vành ngoài (thăm dò, hậu nghiệm): η² .433/.377/.428/.369/.382/.154, gần bằng cả ảnh; nền có thể gây nhiễu.
+- Validation acc/macro F1/balanced: E0 .7329/.6663/.6580; E1 .4596/.3567/.3533; E2 .4802/.3574/.3498; E3 .4570/.3573/.3537; E4 .4827/.3627/.3553; E5 .4401/.3494/.3445; E6 .4805/.3759/.3662; E7 .7766/.7173/.7135.
+- Test (mô tả): E0 .7593/.7024/.6942; E1 .4590/.3660/.3570; E2 .4936/.3909/.3757; E3 .4517/.3570/.3496; E4 .4917/.3881/.3742; E5 .4384/.3360/.3318; E6 .4719/.3789/.3674; E7 .7898/.7381/.7328.
+- Khuyến nghị trong B8: E7 (sinh viên đã chấp thuận); baseline T21B giữ làm mốc so sánh. Chưa chứng minh mức tăng đến từ triệu chứng bệnh.
+- Tài nguyên: trích cạnh khoảng 80 s (12 luồng); fit E1-E6 7-22 s, E0 45-82 s, E7 57-77 s; đỉnh tiến trình fit 0.64 GB, notebook 0.6-0.7 GB; tất cả hội tụ, không warning.
+- Kiểm tra: 253 test đạt; `pip check` sạch; B8 chạy kernel mới (343 s); strict build thành công, 3562 s (B8 486 s, B3 1149 s), 16 notebook không lỗi/stderr, 17 mục TOC đủ; B2-B7 không đổi số liệu; B8 khớp lần chạy riêng; raw và split không đổi.
+- Sau strict build chỉ sửa Markdown của B8 (kết luận và một câu về thời gian) và docs; code cell trùng bản đã build, không build lại.
+- Mọi kỹ thuật thực nghiệm của Part A (A1-A8) và Part B (B1-B8) đã được cài đặt. T30-T33 chưa làm.
+- Còn mở: CI chưa chạy (build cục bộ khoảng 59 phút); D05; license dataset.
+
 ## Câu hỏi bên ngoài còn mở
 1. Giảng viên có chấp nhận thư viện ngoài danh sách đề bài không (D05)?
 2. License PlantVillage: mirror khai CC0-1.0, `mohanty/PlantVillage` khai CC BY-SA 3.0; chưa được giải quyết (dự án đang áp dụng CC BY-SA 3.0).
@@ -284,4 +301,4 @@ T00-T04, T10-T17, T20, T21 (gồm T21B), T22, T23, T24, T25, T26 hoàn thành (T
 - CI: kiểm tra checksum split (`e1389088...`) và thời gian fit trên Linux ở lần push đầu của T21/T21B.
 
 ## Task tiếp theo
-T27 Edges (B8, nâng cao); tham chiếu là RGB 32×32 /255, không PCA, không augment (D77).
+T30 trở đi (tổng hợp và nộp bài); chưa bắt đầu.

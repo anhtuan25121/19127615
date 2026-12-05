@@ -27,7 +27,7 @@ Trạng thái: [x] xong, [ ] chưa làm. Làm theo thứ tự, mỗi lần một
 - [x] **T24 Normalization (B5)** - 4 phương pháp; thống kê fit trên train; KS statistic và p-value; ablation.
 - [x] **T25 Augmentation (B6)** - ≥ 5 phép biến đổi, chỉ trên train; t-SNE gốc/augment; ablation.
 - [x] **T26 PCA (B7, nâng cao)** - scree plot; số thành phần 90/95/99%; PCA và t-SNE theo nhãn.
-- [ ] **T27 Edges (B8, nâng cao)** - 3 detector × ≥ 2 cấu hình; edge density theo lớp; ANOVA, kiểm tra giả định; ablation.
+- [x] **T27 Edges (B8, nâng cao)** - 3 detector × ≥ 2 cấu hình; edge density theo lớp; ANOVA, kiểm tra giả định; ablation.
 
 ## Hoàn thiện
 - [ ] **T30 Report** - `book/report/report.md`: so sánh định lượng, thảo luận, hạn chế cho cả hai phần; số liệu khớp notebook.
